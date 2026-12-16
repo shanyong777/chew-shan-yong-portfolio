@@ -1,100 +1,26 @@
 /* ============================================================
-   Chew Shan Yong — Portfolio Interactions, Filters & i18n
+   Chew Shan Yong — HR-First Portfolio Interactions & i18n
    ============================================================ */
-
-const HOTSPOTS = [
-  {
-    href: '#work',
-    en: {
-      tag: '01 · WEB ENGINEERING',
-      title: 'Web Application Engineering',
-      sub: 'React, Vite, Tailwind CSS, Firebase & Commercial Portals',
-    },
-    zh: {
-      tag: '01 · 商业网页开发',
-      title: '现代网页应用工程',
-      sub: 'React、Vite、Tailwind CSS、Firebase 与企业门户网站',
-    },
-    bm: {
-      tag: '01 · WEB PRODUKSI',
-      title: 'Kejuruteraan Aplikasi Web',
-      sub: 'React, Vite, Tailwind CSS, Firebase & Portal Komersial',
-    },
-  },
-  {
-    href: '#skills',
-    en: {
-      tag: '02 · INFRASTRUCTURE',
-      title: 'Bare-Metal & Endpoint Systems',
-      sub: 'Active Directory (OU/GPO), Synology NAS, OS & Network Cloning',
-    },
-    zh: {
-      tag: '02 · 基础设施与硬件',
-      title: '企业终端与底层系统架构',
-      sub: 'Active Directory、Synology NAS 权限、系统镜像与网络克隆',
-    },
-    bm: {
-      tag: '02 · INFRASTRUKTUR',
-      title: 'Sistem Perkakasan & Endpoint',
-      sub: 'Active Directory (OU/GPO), Synology NAS & Pengklonan OS',
-    },
-  },
-  {
-    href: '#experience',
-    en: {
-      tag: '03 · NEC MALAYSIA',
-      title: 'Enterprise IT Support & MIS',
-      sub: 'Microsoft 365, VPN/Network Triage, SAP Procurement & ITAM',
-    },
-    zh: {
-      tag: '03 · NEC 马来西亚',
-      title: '企业 IT 支持与 MIS 运维',
-      sub: 'Microsoft 365、VPN/网络排错、SAP 采购申请与 IT 资产管理',
-    },
-    bm: {
-      tag: '03 · NEC MALAYSIA',
-      title: 'Sokongan IT & Operasi MIS',
-      sub: 'Microsoft 365, Rangkaian/VPN, Perolehan SAP & ITAM',
-    },
-  },
-];
 
 const TRANSLATIONS = {
   en: {
-    nav_work: 'Work',
+    nav_about: 'Profile',
     nav_experience: 'Experience',
-    nav_skills: 'Skills',
-    nav_about: 'About',
+    nav_work: 'Projects',
+    nav_skills: 'Skills & Education',
     nav_contact: 'Contact',
-    cta_resume: 'Resume CV',
-    hero_coord_left: 'ISDT Intern · NEC Corporation of Malaysia',
-    hero_coord_right: 'UTAR BIS (JAN 2027)',
-    hero_h1_line1: 'IT Systems &',
-    hero_h1_line2: 'Web Engineering.',
+    nav_download: 'PDF',
+    cta_resume: 'View Resume CV',
+    hero_status: 'Available Jan 2027 · Open to Full-Time IT Roles',
+    hero_role: 'IT Support, Enterprise Systems & Web Developer',
     hero_sub:
-      'Corporate IT support, Active Directory, and SAP procurement at NEC Malaysia, paired with production web development in React and Tailwind CSS.',
-    hero_cta_work: 'Selected Work',
-    canvas_hint: 'Select any + node to inspect stack',
+      'UTAR Business Information Systems (Hons) graduate with hands-on corporate IT Support & MIS experience at NEC Corporation of Malaysia (Active Directory, M365, Synology NAS, SAP) and commercial React web development at Topper Six.',
+    fact_role_lbl: 'Current Role',
+    fact_edu_lbl: 'Degree',
+    fact_loc_lbl: 'Location',
+    fact_lang_lbl: 'Languages',
     trust_label: 'Experience With',
-    work_eyebrow: '03 · Selected Work',
-    work_heading: 'Projects & Delivery',
-    tab_all: 'All',
-    tab_web: 'Web Engineering',
-    tab_enterprise: 'Enterprise IT',
-    cat_web: 'Web Engineering',
-    cat_enterprise: 'Enterprise IT',
-    proj1_title: 'Topper Six Furniture Platform',
-    proj1_desc:
-      'Mobile-first catalog with interactive hotspots, 0% installment calculator (6/12/24 mo), trilingual switching (EN/BM/中文), and WhatsApp inquiry links.',
-    proj2_title: 'UIXUPro AI Web Builder',
-    proj2_desc:
-      'Final Year Project built with React, Vite, Tailwind CSS, and Firebase, integrating Google Gemini and Ollama APIs for real-time prompt-to-layout generation.',
-    proj3_title: 'Enterprise Rollout & MIS Ops',
-    proj3_desc:
-      'Standardized corporate laptop provisioning, Active Directory policy setup, Synology NAS folder governance, and SAP Purchase Requisitions at NEC Malaysia.',
-    view_details: 'Details',
-    launch_app: 'Live App',
-    exp_eyebrow: '02 · Work Experience',
+    exp_eyebrow: '01 · Work Experience',
     exp_heading: 'Career Timeline',
     btn_expand_all: 'Expand All',
     btn_collapse_all: 'Collapse All',
@@ -125,52 +51,53 @@ const TRANSLATIONS = {
     exp3_c2: 'OS, LAN & Remote Support',
     exp3_b2:
       'Delivered Windows 10/11 & Linux installations, data backup/recovery, SOHO router/LAN setup, and remote assistance via AnyDesk and TeamViewer.',
-    cap_eyebrow: '04 · Technical Stack',
-    cap_heading: 'Skills by Domain',
+    work_eyebrow: '02 · Selected Projects',
+    work_heading: 'Projects & Delivery',
+    tab_all: 'All',
+    tab_web: 'Web Engineering',
+    tab_enterprise: 'Enterprise IT',
+    cat_web: 'Web Engineering',
+    cat_enterprise: 'Enterprise IT',
+    proj1_title: 'Topper Six Furniture Platform',
+    proj1_desc:
+      'Mobile-first catalog with interactive hotspots, 0% installment calculator (6/12/24 mo), trilingual switching (EN/BM/中文), and WhatsApp inquiry links.',
+    proj2_title: 'UIXUPro AI Web Builder',
+    proj2_desc:
+      'Final Year Project built with React, Vite, Tailwind CSS, and Firebase, integrating Google Gemini and Ollama APIs for real-time prompt-to-layout generation.',
+    proj3_title: 'Enterprise Rollout & MIS Ops',
+    proj3_desc:
+      'Standardized corporate laptop provisioning, Active Directory policy setup, Synology NAS folder governance, and SAP Purchase Requisitions at NEC Malaysia.',
+    view_details: 'Details',
+    launch_app: 'Live App',
+    cap_eyebrow: '03 · Skills & Education',
+    cap_heading: 'Technical Stack & Degree',
     cap1_title: 'IT Support & Infrastructure',
     cap2_title: 'Enterprise Systems & Ops',
     cap3_title: 'Web Development & Scripting',
-    prof_eyebrow: '01 · Profile & About Me',
-    prof_heading: 'Background & Education',
-    prof_bio:
-      'Combining corporate IT Support & MIS operations at NEC Corporation of Malaysia with commercial React web development, SQL/ERP automation (Inistate), and hands-on hardware diagnostics.',
+    edu_label: 'Education',
     lang_heading: 'Languages',
     footer_tagline: 'Open to IT Support, Enterprise Systems, MIS, and Web Developer roles across Malaysia.',
     footer_details: 'Direct Details',
     footer_reach: 'Get In Touch',
   },
   zh: {
-    nav_work: '精选项目',
+    nav_about: '个人简介',
     nav_experience: '工作经历',
-    nav_skills: '技术分类',
-    nav_about: '教育背景',
+    nav_work: '精选项目',
+    nav_skills: '技能与学历',
     nav_contact: '联系我',
-    cta_resume: '查看简历',
-    hero_coord_left: 'ISDT 实习生 · NEC 马来西亚有限公司',
-    hero_coord_right: 'UTAR 信息系统（2027年1月毕业）',
-    hero_h1_line1: '企业 IT 架构与',
-    hero_h1_line2: '现代网页工程。',
+    nav_download: '下载简历',
+    cta_resume: '查看简历 PDF',
+    hero_status: '2027年1月毕业 · 开放全职 IT 岗位洽谈',
+    hero_role: 'IT 支持、企业系统与网页开发工程师',
     hero_sub:
-      '于 NEC 马来西亚积累 Active Directory、Microsoft 365、Synology NAS 与 SAP 采购运维经验，并具备 React 与 Tailwind CSS 商业网页交付能力。',
-    hero_cta_work: '查看项目',
-    canvas_hint: '点击画面中的 + 节点查看技术栈',
-    trust_label: '合作与任职机构',
-    work_eyebrow: '03 · 精选项目',
-    work_heading: '分类项目与交付',
-    tab_all: '全部',
-    tab_web: '网页工程',
-    tab_enterprise: '企业 IT',
-    cat_web: '网页工程',
-    cat_enterprise: '企业 IT',
-    proj1_title: 'Topper Six 家具商业平台',
-    proj1_desc: '移动端优先的产品目录网站，含交互热点、0% 分期计算器（6/12/24个月）、三语切换与 WhatsApp 询盘。',
-    proj2_title: 'UIXUPro AI 网页生成器',
-    proj2_desc: '基于 React、Vite、Tailwind CSS 与 Firebase 的毕业设计，接入 Google Gemini 与 Ollama API 实时生成网页布局。',
-    proj3_title: '企业终端部署与 MIS 运维',
-    proj3_desc: '负责 NEC 马来西亚标准化笔记本镜像克隆、AD 域策略、Synology NAS 权限管控与 SAP 采购申请流程。',
-    view_details: '查看详情',
-    launch_app: '打开应用',
-    exp_eyebrow: '02 · 工作经历',
+      '拉曼大学（UTAR）商业信息系统荣誉学士，于 NEC 马来西亚积累 Active Directory、M365、Synology NAS 与 SAP 实战经验，并负责 Topper Six 商业官网开发。',
+    fact_role_lbl: '当前职位',
+    fact_edu_lbl: '学历背景',
+    fact_loc_lbl: '所在地点',
+    fact_lang_lbl: '语言能力',
+    trust_label: '任职与合作机构',
+    exp_eyebrow: '01 · 工作经历',
     exp_heading: '职业履历',
     btn_expand_all: '全部展开',
     btn_collapse_all: '全部收起',
@@ -193,55 +120,50 @@ const TRANSLATIONS = {
     exp3_b1: '组装、升级及维修 100+ 台定制台式机，排查 POST 启动故障、蓝屏崩溃、散热瓶颈与驱动冲突。',
     exp3_c2: '系统、局域网与远程支持',
     exp3_b2: '提供 Windows 10/11 与 Linux 安装、数据备份恢复、小型办公网络配置及 AnyDesk/TeamViewer 远程协助。',
-    cap_eyebrow: '04 · 技术栈',
-    cap_heading: '分领域核心能力',
+    work_eyebrow: '02 · 精选项目',
+    work_heading: '项目与交付',
+    tab_all: '全部',
+    tab_web: '网页工程',
+    tab_enterprise: '企业 IT',
+    cat_web: '网页工程',
+    cat_enterprise: '企业 IT',
+    proj1_title: 'Topper Six 家具商业平台',
+    proj1_desc: '移动端优先的产品目录网站，含交互热点、0% 分期计算器（6/12/24个月）、三语切换与 WhatsApp 询盘。',
+    proj2_title: 'UIXUPro AI 网页生成器',
+    proj2_desc: '基于 React、Vite、Tailwind CSS 与 Firebase 的毕业设计，接入 Google Gemini 与 Ollama API 实时生成网页布局。',
+    proj3_title: '企业终端部署与 MIS 运维',
+    proj3_desc: '负责 NEC 马来西亚标准化笔记本镜像克隆、AD 域策略、Synology NAS 权限管控与 SAP 采购申请流程。',
+    view_details: '查看详情',
+    launch_app: '打开应用',
+    cap_eyebrow: '03 · 技能与学历',
+    cap_heading: '技术栈与教育背景',
     cap1_title: 'IT 支持与基础设施',
     cap2_title: '企业系统与运维',
     cap3_title: '网页开发与脚本',
-    prof_eyebrow: '01 · 个人简介与背景',
-    prof_heading: '关于我与教育背景',
-    prof_bio:
-      '融合 NEC 马来西亚企业 IT/MIS 实战经验、React 商业网页开发、SQL/Inistate ERP 流程自动化及底层硬件排错能力。',
+    edu_label: '教育背景',
     lang_heading: '语言能力',
     footer_tagline: '开放洽谈马来西亚全境 IT Support、企业系统、MIS 与网页开发岗位。',
     footer_details: '联系信息',
     footer_reach: '直接沟通',
   },
   bm: {
-    nav_work: 'Projek',
-    nav_experience: 'Pengalaman',
-    nav_skills: 'Kemahiran',
     nav_about: 'Profil',
+    nav_experience: 'Pengalaman',
+    nav_work: 'Projek',
+    nav_skills: 'Kemahiran & Pendidikan',
     nav_contact: 'Hubungi',
-    cta_resume: 'Resume CV',
-    hero_coord_left: 'Pelatih ISDT · NEC Corporation of Malaysia',
-    hero_coord_right: 'UTAR BIS (JAN 2027)',
-    hero_h1_line1: 'Sistem IT &',
-    hero_h1_line2: 'Kejuruteraan Web.',
+    nav_download: 'PDF',
+    cta_resume: 'Lihat Resume CV',
+    hero_status: 'Tersedia Jan 2027 · Terbuka Kepada Jawatan IT Sepenuh Masa',
+    hero_role: 'Sokongan IT, Sistem Perusahaan & Pembangun Web',
     hero_sub:
-      'Sokongan IT korporat, Active Directory, dan perolehan SAP di NEC Malaysia bersama pembangunan web komersial menggunakan React dan Tailwind CSS.',
-    hero_cta_work: 'Projek Terpilih',
-    canvas_hint: 'Pilih mana-mana titik + untuk semak teknologi',
+      'Graduan Sistem Maklumat Perniagaan (Kepujian) UTAR dengan pengalaman sokongan IT & MIS korporat di NEC Corporation of Malaysia serta pembangunan web React di Topper Six.',
+    fact_role_lbl: 'Jawatan Semasa',
+    fact_edu_lbl: 'Ijazah',
+    fact_loc_lbl: 'Lokasi',
+    fact_lang_lbl: 'Bahasa',
     trust_label: 'Pengalaman Bersama',
-    work_eyebrow: '03 · Projek Terpilih',
-    work_heading: 'Projek & Penyampaian',
-    tab_all: 'Semua',
-    tab_web: 'Kejuruteraan Web',
-    tab_enterprise: 'IT Perusahaan',
-    cat_web: 'Kejuruteraan Web',
-    cat_enterprise: 'IT Perusahaan',
-    proj1_title: 'Platform Perabot Topper Six',
-    proj1_desc:
-      'Katalog mudah alih dengan titik panas interaktif, kalkulator ansuran 0% (6/12/24 bln), penukaran 3 bahasa, dan pautan WhatsApp.',
-    proj2_title: 'Pembangun Web AI UIXUPro',
-    proj2_desc:
-      'Projek Tahun Akhir dengan React, Vite, Tailwind CSS & Firebase, mengintegrasikan API Google Gemini dan Ollama.',
-    proj3_title: 'Operasi Peranti & MIS Korporat',
-    proj3_desc:
-      'Pelancaran komputer riba piawai, konfigurasi Active Directory, kawalan Synology NAS, dan perolehan SAP di NEC Malaysia.',
-    view_details: 'Butiran',
-    launch_app: 'Buka Aplikasi',
-    exp_eyebrow: '02 · Pengalaman Kerja',
+    exp_eyebrow: '01 · Pengalaman Kerja',
     exp_heading: 'Garis Masa Kerjaya',
     btn_expand_all: 'Buka Semua',
     btn_collapse_all: 'Tutup Semua',
@@ -272,15 +194,30 @@ const TRANSLATIONS = {
     exp3_c2: 'OS, LAN & Sokongan Jarak Jauh',
     exp3_b2:
       'Pemasangan Windows 10/11 & Linux, sandaran/pemulihan data, tetapan LAN SOHO, dan sokongan jarak jauh melalui AnyDesk & TeamViewer.',
-    cap_eyebrow: '04 · Kemahiran Teknikal',
-    cap_heading: 'Kemahiran Mengikut Bidang',
+    work_eyebrow: '02 · Projek Terpilih',
+    work_heading: 'Projek & Penyampaian',
+    tab_all: 'Semua',
+    tab_web: 'Kejuruteraan Web',
+    tab_enterprise: 'IT Perusahaan',
+    cat_web: 'Kejuruteraan Web',
+    cat_enterprise: 'IT Perusahaan',
+    proj1_title: 'Platform Perabot Topper Six',
+    proj1_desc:
+      'Katalog mudah alih dengan titik panas interaktif, kalkulator ansuran 0% (6/12/24 bln), penukaran 3 bahasa, dan pautan WhatsApp.',
+    proj2_title: 'Pembangun Web AI UIXUPro',
+    proj2_desc:
+      'Projek Tahun Akhir dengan React, Vite, Tailwind CSS & Firebase, mengintegrasikan API Google Gemini dan Ollama.',
+    proj3_title: 'Operasi Peranti & MIS Korporat',
+    proj3_desc:
+      'Pelancaran komputer riba piawai, konfigurasi Active Directory, kawalan Synology NAS, dan perolehan SAP di NEC Malaysia.',
+    view_details: 'Butiran',
+    launch_app: 'Buka Aplikasi',
+    cap_eyebrow: '03 · Kemahiran & Pendidikan',
+    cap_heading: 'Kemahiran Teknikal & Ijazah',
     cap1_title: 'Sokongan IT & Infrastruktur',
     cap2_title: 'Sistem Perusahaan & Operasi',
     cap3_title: 'Pembangunan Web & Skrip',
-    prof_eyebrow: '01 · Profil & Tentang Saya',
-    prof_heading: 'Latar Belakang & Pendidikan',
-    prof_bio:
-      'Menggabungkan pengalaman sokongan IT & MIS korporat di NEC Malaysia bersama pembangunan web React, automasi SQL/ERP (Inistate), dan diagnostik perkakasan.',
+    edu_label: 'Pendidikan',
     lang_heading: 'Bahasa',
     footer_tagline: 'Terbuka kepada peluang Sokongan IT, Sistem Perusahaan, MIS, dan Pembangun Web di seluruh Malaysia.',
     footer_details: 'Butiran Terus',
@@ -289,7 +226,6 @@ const TRANSLATIONS = {
 };
 
 let currentLang = 'en';
-let currentHotspot = 0;
 let toastTimeout = null;
 
 function setLanguage(lang) {
@@ -312,7 +248,6 @@ function setLanguage(lang) {
     }
   });
 
-  renderHotspot(currentHotspot);
   syncToggleAllButton('experience');
   syncToggleAllButton('skills');
 }
@@ -373,48 +308,9 @@ function filterWork(category) {
 
   const grid = document.getElementById('work-grid');
   if (grid) {
-    grid.classList.remove('lg:grid-cols-3', 'lg:grid-cols-2', 'max-w-xl');
-    if (visibleCount === 1) {
-      grid.classList.add('lg:grid-cols-2');
-    } else if (visibleCount === 2) {
-      grid.classList.add('lg:grid-cols-2');
-    } else {
-      grid.classList.add('lg:grid-cols-3');
-    }
+    grid.classList.remove('lg:grid-cols-3', 'lg:grid-cols-2');
+    grid.classList.add(visibleCount <= 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3');
   }
-}
-
-function selectHotspot(index) {
-  currentHotspot = index;
-  document.querySelectorAll('.hotspot-btn').forEach((btn) => {
-    const idx = Number(btn.getAttribute('data-hotspot'));
-    btn.classList.toggle('active', idx === index);
-  });
-  renderHotspot(index);
-}
-
-function renderHotspot(index) {
-  const spot = HOTSPOTS[index] || HOTSPOTS[0];
-  const copy = spot[currentLang] || spot.en;
-
-  const setText = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = val;
-  };
-  const setHref = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) el.setAttribute('href', val);
-  };
-
-  setText('hotspot-tag', copy.tag);
-  setText('hotspot-title', copy.title);
-  setText('hotspot-sub', copy.sub);
-  setHref('hotspot-link', spot.href);
-
-  setText('hotspot-tag-m', copy.tag);
-  setText('hotspot-title-m', copy.title);
-  setText('hotspot-sub-m', copy.sub);
-  setHref('hotspot-link-m', spot.href);
 }
 
 function toggleMobileMenu() {
@@ -527,6 +423,4 @@ window.addEventListener('DOMContentLoaded', () => {
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
-
-  renderHotspot(0);
 });
