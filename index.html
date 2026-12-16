@@ -1,967 +1,1192 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chew Shan Yong | IT Hardware Diagnostics & Web Engineering</title>
-  <meta name="description" content="Portfolio of Chew Shan Yong - Final-year Business Information Systems (Honours) student at UTAR, specializing in Bare-Metal PC Assembly, Hardware Diagnostics, Windows/Linux OS Deployment, and Modern Web Application Development (React 19, Vite, Tailwind CSS).">
-  <meta name="keywords" content="Chew Shan Yong, UTAR, Information Systems, PC Assembly, IT Support, Hardware Diagnostics, Web Engineering, React 19, Vite, Tailwind CSS, UIXUPRO, Ipoh, Perak">
-  <meta name="author" content="Chew Shan Yong">
 
-  <!-- Tailwind CSS CDN -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chew Shan Yong | IT Support, Enterprise Systems &amp; Web Engineering</title>
+  <meta name="description"
+    content="Portfolio of Chew Shan Yong — Business Information Systems graduate (UTAR, Jan 2027) and ISDT Intern at NEC Corporation of Malaysia specializing in IT Support, Enterprise Systems, and Web Development." />
+  <meta name="author" content="Chew Shan Yong" />
+  <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
+
+  <!-- Editorial Typography Pairing (matching toppersix.com.my) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
           colors: {
-            brand: {
-              cyan: '#38bdf8',
-              blue: '#6366f1',
-              purple: '#a855f7',
-              emerald: '#10b981',
-              dark: '#060913',
-            }
-          }
-        }
-      }
-    }
+            obsidian: '#121110',
+            surface: '#191715',
+            elevated: '#211E1B',
+            bone: '#F4F1EA',
+            stone: '#A8A29A',
+            accent: '#D6B486',
+            accentHover: '#E5C89E',
+          },
+        },
+      },
+    };
   </script>
 
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
 
-<body class="antialiased min-h-screen relative selection:bg-cyan-500 selection:text-slate-950">
+<body class="bg-obsidian text-bone font-body antialiased selection:bg-accent/25 selection:text-accent">
 
-  <!-- Interactive Starfield Canvas Background -->
-  <canvas id="bg-canvas"></canvas>
+  <!-- ==================== NAVBAR ==================== -->
+  <header id="navbar"
+    class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-obsidian/80 backdrop-blur-md border-b border-bone/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
 
-  <!-- ==================== HEADER & NAVIGATION ==================== -->
-  <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      
-      <!-- Brand Logo -->
-      <a href="#hero" class="flex items-center space-x-3 group" onclick="sound.playClick()">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-purple-600 p-[2px] shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-          <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-            <span class="font-heading font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 text-lg">CSY</span>
-          </div>
-        </div>
-        <div>
-          <span class="font-heading font-bold text-lg text-white tracking-tight group-hover:text-cyan-400 transition-colors">Chew Shan Yong</span>
-          <span class="block text-xs font-mono text-cyan-400/80 -mt-1">UTAR • BIS Expected 2026</span>
-        </div>
+      <!-- Wordmark -->
+      <a href="#top"
+        class="flex items-center gap-2 sm:gap-3 font-display text-sm sm:text-2xl font-medium tracking-[0.1em] sm:tracking-[0.16em] text-bone hover:text-accent transition-colors whitespace-nowrap shrink-0">
+        <span
+          class="w-7 h-7 sm:w-8 sm:h-8 rounded-sm border border-accent/40 bg-surface flex items-center justify-center text-[10px] sm:text-[11px] font-body font-semibold tracking-[0.1em] text-accent">
+          CSY
+        </span>
+        <span>CHEW SHAN YONG</span>
       </a>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center space-x-1 lg:space-x-3">
-        <a href="#about" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-white/5 transition-all" data-i18n="nav_about">About</a>
-        <a href="#experience" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-white/5 transition-all" data-i18n="nav_experience">Experience</a>
-        <a href="#skills" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-white/5 transition-all" data-i18n="nav_skills">Skills</a>
-        <a href="#projects" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-white/5 transition-all" data-i18n="nav_projects">Projects</a>
-        <a href="#education" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-white/5 transition-all" data-i18n="nav_education">Education</a>
-        <a href="#contact" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-white/5 transition-all" data-i18n="nav_contact">Contact</a>
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-[12px] font-medium tracking-[0.12em] uppercase">
+        <a href="#about" class="nav-link text-bone/65 hover:text-bone transition-colors"
+          data-i18n="nav_about">About</a>
+        <a href="#experience" class="nav-link text-bone/65 hover:text-bone transition-colors"
+          data-i18n="nav_experience">Experience</a>
+        <a href="#work" class="nav-link text-bone/65 hover:text-bone transition-colors" data-i18n="nav_work">Work</a>
+        <a href="#skills" class="nav-link text-bone/65 hover:text-bone transition-colors"
+          data-i18n="nav_skills">Skills</a>
+        <a href="#contact" class="nav-link text-bone/65 hover:text-bone transition-colors"
+          data-i18n="nav_contact">Contact</a>
       </nav>
 
-      <!-- Action Controls -->
-      <div class="hidden lg:flex items-center space-x-3">
-        <select id="lang-select" onchange="setLanguage(this.value)" class="bg-slate-900/80 border border-slate-700/60 text-xs text-slate-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-cyan-400 cursor-pointer">
-          <option value="en">🇺🇸 EN</option>
-          <option value="zh">🇨🇳 中文</option>
-          <option value="ms">🇲🇾 BM</option>
-        </select>
+      <!-- Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <!-- Trilingual Switcher -->
+        <div class="flex items-center bg-bone/[0.04] border border-bone/10 rounded-sm p-0.5" role="group"
+          aria-label="Language Switcher">
+          <button type="button" data-lang-btn="en" onclick="setLanguage('en')"
+            class="lang-btn px-1.5 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-medium tracking-wider rounded-sm transition-colors bg-bone text-obsidian">
+            EN
+          </button>
+          <button type="button" data-lang-btn="zh" onclick="setLanguage('zh')"
+            class="lang-btn px-1.5 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-medium tracking-wider rounded-sm transition-colors text-bone/60 hover:text-bone">
+            中文
+          </button>
+          <button type="button" data-lang-btn="bm" onclick="setLanguage('bm')"
+            class="lang-btn px-1.5 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-medium tracking-wider rounded-sm transition-colors text-bone/60 hover:text-bone">
+            BM
+          </button>
+        </div>
 
-        <select id="theme-select" onchange="setTheme(this.value)" class="bg-slate-900/80 border border-slate-700/60 text-xs text-slate-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-cyan-400 cursor-pointer">
-          <option value="cyber">⚡ Cyber Dark</option>
-          <option value="emerald">🟢 Matrix Emerald</option>
-          <option value="sunset">🌸 Sunset Ruby</option>
-          <option value="light">☀️ Clean Light</option>
-        </select>
-
-        <button onclick="toggleSound()" title="Toggle Sound Effects" class="w-9 h-9 rounded-lg bg-slate-900/80 border border-slate-700/60 flex items-center justify-center hover:border-cyan-400 transition-colors">
-          <i id="sound-icon" class="fa-solid fa-volume-high text-cyan-400 text-xs"></i>
+        <button type="button" onclick="openResumeModal()"
+          class="hidden md:inline-flex items-center gap-2 bg-accent text-obsidian px-5 py-2.5 rounded-sm text-[11px] font-semibold tracking-[0.15em] uppercase hover:bg-accentHover transition-colors whitespace-nowrap">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          <span data-i18n="cta_resume">Resume CV</span>
         </button>
 
-        <button onclick="openResumeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-slate-950 shadow-md shadow-cyan-500/20 hover:scale-105 transition-all flex items-center space-x-2">
-          <i class="fa-solid fa-file-pdf"></i>
-          <span data-i18n="btn_resume">Resume CV</span>
-        </button>
-      </div>
-
-      <!-- Mobile Controls -->
-      <div class="flex items-center space-x-2 md:hidden">
-        <button onclick="openResumeModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950">
-          <i class="fa-solid fa-file-pdf mr-1"></i> CV
-        </button>
-        <button onclick="toggleMobileMenu()" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-200">
-          <i class="fa-solid fa-bars"></i>
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()"
+          class="md:hidden text-bone hover:text-accent transition-colors p-1.5" aria-label="Toggle Menu"
+          aria-expanded="false">
+          <svg id="icon-menu" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="17" x2="21" y2="17" />
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
       </div>
     </div>
 
     <!-- Mobile Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur-2xl px-6 py-5 space-y-4">
-      <div class="flex flex-col space-y-2">
-        <a href="#about" onclick="toggleMobileMenu()" class="px-3 py-2 text-sm text-slate-200 hover:text-cyan-400">About</a>
-        <a href="#experience" onclick="toggleMobileMenu()" class="px-3 py-2 text-sm text-slate-200 hover:text-cyan-400">Experience</a>
-        <a href="#skills" onclick="toggleMobileMenu()" class="px-3 py-2 text-sm text-slate-200 hover:text-cyan-400">Skills</a>
-        <a href="#projects" onclick="toggleMobileMenu()" class="px-3 py-2 text-sm text-slate-200 hover:text-cyan-400">Projects</a>
-        <a href="#education" onclick="toggleMobileMenu()" class="px-3 py-2 text-sm text-slate-200 hover:text-cyan-400">Education</a>
-        <a href="#contact" onclick="toggleMobileMenu()" class="px-3 py-2 text-sm text-slate-200 hover:text-cyan-400">Contact</a>
+    <div id="mobile-menu"
+      class="hidden md:hidden bg-obsidian/95 backdrop-blur-xl border-b border-bone/10 px-6 pb-8 pt-4 space-y-5">
+      <div class="flex flex-col space-y-4">
+        <a href="#about" onclick="closeMobileMenu()"
+          class="text-bone/80 hover:text-accent text-sm font-medium tracking-[0.15em] uppercase"
+          data-i18n="nav_about">About</a>
+        <a href="#experience" onclick="closeMobileMenu()"
+          class="text-bone/80 hover:text-accent text-sm font-medium tracking-[0.15em] uppercase"
+          data-i18n="nav_experience">Experience</a>
+        <a href="#work" onclick="closeMobileMenu()"
+          class="text-bone/80 hover:text-accent text-sm font-medium tracking-[0.15em] uppercase"
+          data-i18n="nav_work">Work</a>
+        <a href="#skills" onclick="closeMobileMenu()"
+          class="text-bone/80 hover:text-accent text-sm font-medium tracking-[0.15em] uppercase"
+          data-i18n="nav_skills">Skills</a>
+        <a href="#contact" onclick="closeMobileMenu()"
+          class="text-bone/80 hover:text-accent text-sm font-medium tracking-[0.15em] uppercase"
+          data-i18n="nav_contact">Contact</a>
       </div>
-      <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
-        <select onchange="setLanguage(this.value)" class="bg-slate-900 text-xs text-slate-300 rounded px-2 py-1">
-          <option value="en">English</option>
-          <option value="zh">中文</option>
-          <option value="ms">Melayu</option>
-        </select>
-        <select onchange="setTheme(this.value)" class="bg-slate-900 text-xs text-slate-300 rounded px-2 py-1">
-          <option value="cyber">Cyber Dark</option>
-          <option value="emerald">Emerald</option>
-          <option value="sunset">Sunset</option>
-          <option value="light">Light</option>
-        </select>
-      </div>
+      <button type="button" onclick="closeMobileMenu(); openResumeModal()"
+        class="w-full flex items-center justify-center gap-2 bg-accent text-obsidian px-5 py-3.5 rounded-sm text-xs font-semibold tracking-[0.15em] uppercase">
+        <span data-i18n="cta_resume">Resume CV</span>
+      </button>
     </div>
   </header>
 
-  <main class="pt-28 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <main id="top">
 
-    <!-- ==================== HERO SECTION ==================== -->
-    <section id="hero" class="min-h-[85vh] flex flex-col justify-center py-12">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        <!-- Left Hero Content -->
-        <div class="lg:col-span-7 space-y-6">
-          
-          <div class="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full gradient-badge text-xs font-medium text-cyan-300">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span data-i18n="status_available">Open for IT Systems, Hardware & Web Engineering Roles</span>
+    <!-- ==================== HERO ==================== -->
+    <section class="relative pt-24 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-6 border-b border-bone/10">
+      <div class="max-w-7xl mx-auto">
+
+        <!-- Architectural Coordinate Bar -->
+        <div
+          class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-8 sm:mb-10 border-b border-bone/10 text-[11px] tracking-[0.2em] uppercase text-stone">
+          <div class="flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+            <span class="text-bone font-medium" data-i18n="hero_coord_left">ISDT Intern · NEC Corporation of Malaysia</span>
           </div>
+          <div class="hidden sm:flex items-center gap-5">
+            <span>IPOH, PERAK</span>
+            <span class="text-bone/25">/</span>
+            <span class="text-bone font-medium" data-i18n="hero_coord_right">UTAR BIS (JAN 2027)</span>
+          </div>
+        </div>
 
-          <div class="space-y-3">
-            <span class="text-sm uppercase tracking-widest font-mono text-cyan-400 font-semibold" data-i18n="hero_badge">
-              Information Systems Undergrad • IT Hardware Diagnostics & Web Engineering
-            </span>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black font-heading leading-tight tracking-tight">
-              <span class="text-white">Chew</span> <span class="gradient-text">Shan Yong</span>
+        <!-- Asymmetric Editorial Headline + Summary -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-10 sm:mb-12">
+          <div class="lg:col-span-8 min-w-0">
+            <h1
+              class="font-display text-5xl sm:text-7xl lg:text-[5.6rem] font-normal leading-[1.02] tracking-[-0.02em] text-bone pb-1">
+              <span data-i18n="hero_h1_line1">IT Systems &amp;</span>
+              <br />
+              <span class="italic font-light text-accent inline-block pb-1" data-i18n="hero_h1_line2">Web Engineering.</span>
             </h1>
-            <p class="text-xl sm:text-2xl font-semibold text-slate-300 font-heading leading-snug" data-i18n="hero_title">
-              Bridging Hardware Diagnostics, OS Infrastructure & Modern Web Delivery
+          </div>
+
+          <div class="lg:col-span-4 min-w-0 flex flex-col gap-5">
+            <p class="text-stone text-sm sm:text-base leading-relaxed" data-i18n="hero_sub">
+              Corporate IT support, Active Directory, and SAP procurement at NEC Malaysia, paired with production web development in React and Tailwind CSS.
             </p>
-          </div>
-
-          <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl" data-i18n="hero_subtitle">
-            Final-year Business Information Systems student at UTAR with extensive practical experience in bare-metal PC assembly, hardware diagnostics, and modern web application development (React 19, Vite, Tailwind CSS, Firebase).
-          </p>
-
-          <div class="flex flex-wrap gap-4 pt-2">
-            <a href="#projects" onclick="sound.playClick()" class="px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-slate-950 shadow-lg shadow-cyan-500/25 hover:scale-105 transition-all flex items-center space-x-2">
-              <i class="fa-solid fa-layer-group"></i>
-              <span data-i18n="btn_explore">Explore Featured Work</span>
-            </a>
-            
-            <button onclick="openResumeModal()" class="px-6 py-3.5 rounded-xl font-semibold text-sm glass-card text-white hover:text-cyan-400 hover:border-cyan-400/50 hover:scale-105 transition-all flex items-center space-x-2">
-              <i class="fa-solid fa-file-arrow-down text-cyan-400"></i>
-              <span data-i18n="btn_resume">View / Download CV</span>
-            </button>
-
-            <a href="https://wa.me/601110904013?text=Hi%20Chew%20Shan%20Yong,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect!" target="_blank" onclick="sound.playClick()" class="px-5 py-3.5 rounded-xl font-semibold text-sm bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 hover:scale-105 transition-all flex items-center space-x-2">
-              <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
-              <span>WhatsApp</span>
-            </a>
-          </div>
-
-          <div class="pt-4 flex flex-wrap items-center gap-3 text-xs font-mono text-slate-400">
-            <button onclick="copyText('shanyong10@gmail.com')" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-cyan-400/50 hover:text-cyan-300 transition-all">
-              <i class="fa-solid fa-envelope text-cyan-400"></i>
-              <span>shanyong10@gmail.com</span>
-              <i class="fa-regular fa-copy text-[10px] ml-1 text-slate-500"></i>
-            </button>
-
-            <button onclick="copyText('+60 11-10904013')" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-cyan-400/50 hover:text-cyan-300 transition-all">
-              <i class="fa-solid fa-phone text-cyan-400"></i>
-              <span>+60 11-10904013</span>
-              <i class="fa-regular fa-copy text-[10px] ml-1 text-slate-500"></i>
-            </button>
-
-            <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-slate-900/60 border border-slate-800">
-              <i class="fa-solid fa-location-dot text-indigo-400"></i>
-              <span>Ipoh, Perak (Own Transport)</span>
-            </div>
-
-            <a href="https://github.com/shanyong777" target="_blank" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-cyan-400/50 hover:text-cyan-300 transition-all">
-              <i class="fa-brands fa-github text-cyan-400"></i>
-              <span>github.com/shanyong777</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right 3D Avatar Card -->
-        <div class="lg:col-span-5 flex justify-center relative">
-          <div class="absolute -inset-4 bg-gradient-to-r from-cyan-500/20 via-indigo-500/20 to-purple-600/20 rounded-3xl blur-3xl -z-10 animate-pulse-glow"></div>
-
-          <div class="w-full max-w-sm glass-card rounded-3xl p-6 relative overflow-hidden border border-cyan-500/30">
-            <div class="flex items-center justify-between pb-4 border-b border-slate-800/80 mb-4">
-              <div class="flex items-center space-x-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
-                <span class="text-xs font-mono font-semibold text-slate-300">PROFILE DEPLOYED</span>
-              </div>
-              <div class="flex items-center space-x-1 bg-slate-950/80 rounded-lg p-1 border border-slate-800 text-xs">
-                <button id="btn-avatar-real" onclick="toggleAvatar('real')" class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-400 border border-cyan-400/50 font-medium" data-i18n="avatar_toggle_real">Real Photo</button>
-                <button id="btn-avatar-pixel" onclick="toggleAvatar('pixel')" class="px-2.5 py-1 rounded text-slate-400 hover:text-white font-medium" data-i18n="avatar_toggle_pixel">Pixel Avatar</button>
-              </div>
-            </div>
-
-            <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center group">
-              <img id="avatar-real" src="assets/profile_v2.jpg?v=2" alt="Chew Shan Yong Portrait" class="w-full h-full object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-500">
-              <img id="avatar-pixel" src="assets/avatar_pixel.png" alt="Chew Shan Yong Pixel Avatar" class="hidden h-5/6 object-contain filter drop-shadow-2xl animate-float">
-              <div class="absolute inset-0 bg-gradient-to-b from-transparent via-cyan-500/5 to-transparent pointer-events-none opacity-40"></div>
-            </div>
-
-            <div class="mt-5 space-y-2 text-center">
-              <h3 class="font-heading font-bold text-lg text-white">Chew Shan Yong (周山勇)</h3>
-              <p class="text-xs font-mono text-cyan-400">UTAR • BIS Expected 2026</p>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                IT Hardware Diagnostics • PC Assembly • Web Engineering
-              </p>
-            </div>
-
-            <div class="mt-4 pt-4 border-t border-slate-800/80 grid grid-cols-2 gap-2 text-center font-mono">
-              <div class="p-2 rounded-xl bg-slate-950/60 border border-slate-800">
-                <span class="block text-cyan-400 font-bold text-sm">100+ PCs</span>
-                <span class="text-[10px] text-slate-400">Custom Bare-Metal Builds</span>
-              </div>
-              <div class="p-2 rounded-xl bg-slate-950/60 border border-slate-800">
-                <span class="block text-indigo-400 font-bold text-sm">React 19</span>
-                <span class="text-[10px] text-slate-400">Full-Stack Web Dev</span>
-              </div>
-              <div class="p-2 rounded-xl bg-slate-950/60 border border-slate-800">
-                <span class="block text-emerald-400 font-bold text-sm">MUET 4.0</span>
-                <span class="text-[10px] text-slate-400">Fluent English</span>
-              </div>
-              <div class="p-2 rounded-xl bg-slate-950/60 border border-slate-800">
-                <span class="block text-purple-400 font-bold text-sm">Perak</span>
-                <span class="text-[10px] text-slate-400">Own Transport</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==================== ABOUT & PHILOSOPHY ==================== -->
-    <section id="about" class="py-20 border-t border-slate-800/80">
-      <div class="max-w-3xl mb-12">
-        <span class="px-3.5 py-1.5 rounded-full gradient-badge text-xs font-mono text-cyan-400 font-semibold" data-i18n="profile_badge">
-          Core Profile & Philosophy
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold font-heading text-white mt-4 tracking-tight" data-i18n="profile_heading">
-          Analytical IT Problem Solver with Hands-on Systems & Web Mastery
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
-        <div class="lg:col-span-8 space-y-6">
-          <div class="glass-card rounded-3xl p-8 space-y-4">
-            <p class="text-slate-300 leading-relaxed text-base sm:text-lg" data-i18n="profile_p1">
-              Final-year Business Information Systems student at Universiti Tunku Abdul Rahman (UTAR) with extensive practical experience in bare-metal PC assembly, hardware diagnostics, and modern web application development.
-            </p>
-            <p class="text-slate-300 leading-relaxed text-base sm:text-lg" data-i18n="profile_p2">
-              Assembled over 100+ bespoke desktop systems with proven proficiency in isolating BSOD crashes, POST failures, driver faults, and thermal limits, paired with automated OS provisioning and network triage.
-            </p>
-            <p class="text-slate-300 leading-relaxed text-base sm:text-lg" data-i18n="profile_p3">
-              Combines strong technical troubleshooting with commercial web delivery (React 19, Vite, Tailwind CSS, Firebase) and enterprise process awareness, eager to contribute disciplined, customer-oriented IT support.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="glass-card rounded-2xl p-6 border-l-4 border-l-cyan-400 space-y-3">
-              <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400">
-                <i class="fa-solid fa-microchip"></i>
-              </div>
-              <h3 class="font-heading font-bold text-lg text-white">Hardware & Systems Triage</h3>
-              <p class="text-sm text-slate-400 leading-relaxed">
-                Expert in component-level PC builds from bare parts (CPU, GPU, RAM, PSU, Motherboard, Cable Management), diagnosing BSOD bugchecks, POST boot halts, thermal limits, and SOHO network topologies.
-              </p>
-            </div>
-
-            <div class="glass-card rounded-2xl p-6 border-l-4 border-l-purple-500 space-y-3">
-              <div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400">
-                <i class="fa-solid fa-code"></i>
-              </div>
-              <h3 class="font-heading font-bold text-lg text-white">Modern Web & AI Integration</h3>
-              <p class="text-sm text-slate-400 leading-relaxed">
-                Engineering responsive web applications with React 19, Vite, Tailwind CSS, and Firebase. Integrating LLM APIs (Gemini & Ollama) and maintaining production commercial showcase portals.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-4 space-y-6">
-          <div class="glass-card rounded-3xl p-6 space-y-5">
-            <h3 class="font-heading font-bold text-lg text-white flex items-center space-x-2">
-              <i class="fa-solid fa-language text-cyan-400"></i>
-              <span>Language Proficiency</span>
-            </h3>
-
-            <div class="space-y-4 font-mono text-xs">
-              <div>
-                <div class="flex justify-between text-slate-300 mb-1">
-                  <span>English (MUET Band 4.0)</span>
-                  <span class="text-cyan-400">Advanced / Fluent</span>
-                </div>
-                <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden">
-                  <div class="h-full bg-gradient-to-r from-cyan-500 to-indigo-500 w-[90%]"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between text-slate-300 mb-1">
-                  <span>Chinese (Mandarin / Cantonese)</span>
-                  <span class="text-emerald-400">Native</span>
-                </div>
-                <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden">
-                  <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 w-[100%]"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between text-slate-300 mb-1">
-                  <span>Bahasa Melayu</span>
-                  <span class="text-purple-400">Professional Working</span>
-                </div>
-                <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden">
-                  <div class="h-full bg-gradient-to-r from-purple-500 to-pink-500 w-[85%]"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="glass-card rounded-3xl p-6 space-y-4">
-            <h3 class="font-heading font-bold text-lg text-white flex items-center space-x-2">
-              <i class="fa-solid fa-compass text-cyan-400"></i>
-              <span>Base & Logistics</span>
-            </h3>
-            <ul class="space-y-2.5 text-xs text-slate-300">
-              <li class="flex items-start space-x-2">
-                <i class="fa-solid fa-map-pin text-cyan-400 mt-0.5"></i>
-                <span>Ipoh, Perak (Own Transport • Flexible for Hybrid/Remote)</span>
-              </li>
-              <li class="flex items-start space-x-2">
-                <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
-                <span>Available for Full-Time, Contract, or Project Work</span>
-              </li>
-              <li class="flex items-start space-x-2">
-                <i class="fa-solid fa-bolt text-purple-400 mt-0.5"></i>
-                <span>Immediate Onboarding & Disciplined Technical Execution</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==================== PROFESSIONAL EXPERIENCE ==================== -->
-    <section id="experience" class="py-20 border-t border-slate-800/80">
-      <div class="max-w-3xl mb-16">
-        <span class="px-3.5 py-1.5 rounded-full gradient-badge text-xs font-mono text-cyan-400 font-semibold" data-i18n="exp_badge">
-          Career Journey
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold font-heading text-white mt-4 tracking-tight" data-i18n="exp_heading">
-          Professional Work Experience
-        </h2>
-      </div>
-
-      <div class="space-y-8">
-
-        <!-- 1. Independent IT Support & Hardware Specialist -->
-        <div class="glass-card rounded-3xl p-8 border-l-4 border-l-cyan-400 hover:border-l-cyan-300">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <div>
-              <span class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold">Hardware Diagnostics & Triage</span>
-              <h3 class="text-2xl font-bold font-heading text-white">Independent IT Support & Hardware Specialist</h3>
-              <p class="text-sm font-medium text-slate-300">Freelance</p>
-            </div>
-            <span class="px-3.5 py-1.5 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-mono border border-cyan-500/30 w-fit">
-              2022 – Present
-            </span>
-          </div>
-
-          <ul class="space-y-3 text-slate-300 text-sm leading-relaxed mt-4">
-            <li class="flex items-start space-x-2.5">
-              <i class="fa-solid fa-circle-check text-cyan-400 mt-1 text-xs"></i>
-              <span><strong class="text-white font-semibold">Custom System Architecture:</strong> Sourced, assembled, and stress-tested 100+ high-performance desktop rigs for gaming, office, and creative workflows with strict standards for thermal airflow and cable routing.</span>
-            </li>
-            <li class="flex items-start space-x-2.5">
-              <i class="fa-solid fa-circle-check text-cyan-400 mt-1 text-xs"></i>
-              <span><strong class="text-white font-semibold">Diagnostic & Triage Execution:</strong> Systematically identified and repaired hardware failures, POST boot halts, memory timing errors, and Windows BSOD crashes, achieving rapid client turnaround times.</span>
-            </li>
-            <li class="flex items-start space-x-2.5">
-              <i class="fa-solid fa-circle-check text-cyan-400 mt-1 text-xs"></i>
-              <span><strong class="text-white font-semibold">OS Deployment & Network Provisioning:</strong> Performed clean OS imaging, automated driver installation, partition schemes, and configured secure home/small office LAN, Wi-Fi, and peripheral sharing.</span>
-            </li>
-            <li class="flex items-start space-x-2.5">
-              <i class="fa-solid fa-circle-check text-cyan-400 mt-1 text-xs"></i>
-              <span><strong class="text-white font-semibold">Remote Troubleshooting:</strong> Provided direct remote assistance via AnyDesk and TeamViewer for malware removal, software compatibility errors, and data backup restoration.</span>
-            </li>
-          </ul>
-
-          <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-slate-800/80">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-cyan-300 border border-slate-800">100+ Bare-Metal PC Builds</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-cyan-300 border border-slate-800">POST Code & BSOD Triage</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-cyan-300 border border-slate-800">Clean OS Imaging (Win/Linux)</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-cyan-300 border border-slate-800">SOHO LAN/Wi-Fi</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-cyan-300 border border-slate-800">Remote Desktop Support</span>
-          </div>
-        </div>
-
-        <!-- 2. Topper Six Sdn Bhd -->
-        <div class="glass-card rounded-3xl p-8 border-l-4 border-l-indigo-400 hover:border-l-indigo-300">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <div>
-              <span class="text-xs font-mono uppercase tracking-wider text-indigo-400 font-semibold">Commercial Web & Digital Media</span>
-              <h3 class="text-2xl font-bold font-heading text-white">Topper Six Sdn Bhd</h3>
-              <p class="text-sm font-medium text-slate-300">Web & Video Production Specialist</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <a href="https://toppersix.com.my/" target="_blank" class="px-3.5 py-1.5 rounded-full bg-indigo-500/10 text-indigo-400 text-xs font-mono border border-indigo-500/30 hover:bg-indigo-500/20 transition-all flex items-center space-x-1.5 w-fit">
-                <span>toppersix.com.my</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            <div class="flex flex-wrap gap-3">
+              <a href="#work"
+                class="group inline-flex items-center justify-center gap-2.5 bg-accent text-obsidian px-6 py-3.5 rounded-sm text-xs font-semibold tracking-[0.16em] uppercase hover:bg-accentHover transition-colors whitespace-nowrap">
+                <span data-i18n="hero_cta_work">Selected Work</span>
+                <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
               </a>
-              <span class="px-3.5 py-1.5 rounded-full bg-indigo-500/10 text-indigo-400 text-xs font-mono border border-indigo-500/30 w-fit">
-                2024 – 2025
-              </span>
-            </div>
-          </div>
-
-          <ul class="space-y-3 text-slate-300 text-sm leading-relaxed mt-4">
-            <li class="flex items-start space-x-2.5">
-              <i class="fa-solid fa-circle-check text-indigo-400 mt-1 text-xs"></i>
-              <span><strong class="text-white font-semibold">Commercial Web Engineering:</strong> Built, published, and maintained the corporate showcase website (<a href="https://toppersix.com.my/" target="_blank" class="text-indigo-400 underline underline-offset-2 hover:text-indigo-300">toppersix.com.my</a>), optimizing mobile performance and sales inquiry flows.</span>
-            </li>
-            <li class="flex items-start space-x-2.5">
-              <i class="fa-solid fa-circle-check text-indigo-400 mt-1 text-xs"></i>
-              <span><strong class="text-white font-semibold">Digital Content Production:</strong> Scripted, filmed, and edited promotional product video campaigns and digital assets, boosting customer engagement across digital marketing channels.</span>
-            </li>
-          </ul>
-
-          <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-slate-800/80">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-indigo-300 border border-slate-800">Production Web Engineering</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-indigo-300 border border-slate-800">Commercial Video Ads</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-indigo-300 border border-slate-800">E-Commerce Architecture</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-indigo-300 border border-slate-800">Lead Conversion Funnels</span>
-          </div>
-        </div>
-
-        <!-- 3. Total Marketing Sdn Bhd -->
-        <div class="glass-card rounded-3xl p-8 border-l-4 border-l-purple-500 hover:border-l-purple-400">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <div>
-              <span class="text-xs font-mono uppercase tracking-wider text-purple-400 font-semibold">Digital Marketing Agency</span>
-              <h3 class="text-2xl font-bold font-heading text-white">Total Marketing Sdn Bhd</h3>
-              <p class="text-sm font-medium text-slate-300">Digital Marketing & Multimedia Executive</p>
-            </div>
-            <span class="px-3.5 py-1.5 rounded-full bg-purple-500/10 text-purple-400 text-xs font-mono border border-purple-500/20 w-fit">
-              2023 – 2024
-            </span>
-          </div>
-
-          <ul class="space-y-3 text-slate-300 text-sm leading-relaxed mt-4">
-            <li class="flex items-start space-x-2.5">
-              <i class="fa-solid fa-circle-check text-purple-400 mt-1 text-xs"></i>
-              <span>Directed and edited short-form video ads for performance marketing; developed high-converting landing pages and coordinated outreach with Key Opinion Leaders (KOLs/KOCs).</span>
-            </li>
-          </ul>
-
-          <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-slate-800/80">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-purple-300 border border-slate-800">Performance Marketing</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-purple-300 border border-slate-800">Short-Form Video Production</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-purple-300 border border-slate-800">High-Converting Landing Pages</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-purple-300 border border-slate-800">KOL / KOC Outreach</span>
-          </div>
-        </div>
-
-        <!-- 4. Hospitality Front Desk & Gaming Operations -->
-        <div class="glass-card rounded-3xl p-8 border-l-4 border-l-emerald-400 hover:border-l-emerald-300">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <div>
-              <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">High-Stakes Service & Operations</span>
-              <h3 class="text-2xl font-bold font-heading text-white">Hospitality Front Desk & Gaming Operations</h3>
-              <p class="text-sm font-medium text-slate-300">The Haven Ipoh / Genting</p>
-            </div>
-            <span class="px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-mono border border-emerald-500/20 w-fit">
-              2019 – 2022
-            </span>
-          </div>
-
-          <ul class="space-y-3 text-slate-300 text-sm leading-relaxed mt-4">
-            <li class="flex items-start space-x-2.5">
-              <i class="fa-solid fa-circle-check text-emerald-400 mt-1 text-xs"></i>
-              <span>Maintained 100% calculation accuracy under high-stakes operations, executed compliance protocols, and delivered high-standard guest conflict resolution in fast-paced service settings.</span>
-            </li>
-          </ul>
-
-          <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-slate-800/80">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-emerald-300 border border-slate-800">100% Calculation Precision</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-emerald-300 border border-slate-800">Strict Compliance Protocols</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-emerald-300 border border-slate-800">Conflict Resolution</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-emerald-300 border border-slate-800">High-Pressure Operations</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==================== SKILLS MATRIX ==================== -->
-    <section id="skills" class="py-20 border-t border-slate-800/80">
-      <div class="max-w-3xl mb-16">
-        <span class="px-3.5 py-1.5 rounded-full gradient-badge text-xs font-mono text-cyan-400 font-semibold" data-i18n="skills_badge">
-          Technical Stack
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold font-heading text-white mt-4 tracking-tight" data-i18n="skills_heading">
-          Core Competencies & Capabilities
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-        <!-- Category 1: Hardware & Systems -->
-        <div class="glass-card rounded-3xl p-6 space-y-4 border-t-2 border-t-cyan-400">
-          <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl">
-            <i class="fa-solid fa-microchip"></i>
-          </div>
-          <div>
-            <h3 class="text-lg font-bold font-heading text-white">Hardware & Systems</h3>
-            <p class="text-[11px] font-mono text-cyan-400">Component Triage & Assembly</p>
-          </div>
-          <ul class="space-y-2 text-xs text-slate-300 font-mono">
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-cyan-400 text-[10px]"></i><span>100+ Custom Bare-Metal PC Builds</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-cyan-400 text-[10px]"></i><span>POST Code & BSOD Diagnostics</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-cyan-400 text-[10px]"></i><span>Thermal Testing & Airflow Routing</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-cyan-400 text-[10px]"></i><span>BIOS / UEFI Setup & Tuning</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-cyan-400 text-[10px]"></i><span>Hardware Benchmarking & Isolation</span></li>
-          </ul>
-        </div>
-
-        <!-- Category 2: OS & IT Operations -->
-        <div class="glass-card rounded-3xl p-6 space-y-4 border-t-2 border-t-emerald-400">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl">
-            <i class="fa-solid fa-network-wired"></i>
-          </div>
-          <div>
-            <h3 class="text-lg font-bold font-heading text-white">OS & IT Operations</h3>
-            <p class="text-[11px] font-mono text-emerald-400">Deployment & Administration</p>
-          </div>
-          <ul class="space-y-2 text-xs text-slate-300 font-mono">
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-emerald-400 text-[10px]"></i><span>Windows 10/11 & Linux Deployment</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-emerald-400 text-[10px]"></i><span>Driver Provisioning & Clean Imaging</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-emerald-400 text-[10px]"></i><span>SOHO Router / LAN / Wi-Fi Setup</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-emerald-400 text-[10px]"></i><span>Static IP, Subnet & DHCP Config</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-emerald-400 text-[10px]"></i><span>Remote Support (AnyDesk, Quick Assist)</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-emerald-400 text-[10px]"></i><span>System Backup & Recovery Schemes</span></li>
-          </ul>
-        </div>
-
-        <!-- Category 3: Web & Programming -->
-        <div class="glass-card rounded-3xl p-6 space-y-4 border-t-2 border-t-indigo-400">
-          <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-xl">
-            <i class="fa-solid fa-code"></i>
-          </div>
-          <div>
-            <h3 class="text-lg font-bold font-heading text-white">Web & Programming</h3>
-            <p class="text-[11px] font-mono text-indigo-400">Modern Full-Stack Delivery</p>
-          </div>
-          <ul class="space-y-2 text-xs text-slate-300 font-mono">
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-indigo-400 text-[10px]"></i><span>React 19, Vite & Tailwind CSS</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-indigo-400 text-[10px]"></i><span>JavaScript (ES6+), HTML5, CSS3</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-indigo-400 text-[10px]"></i><span>Python & Automation Scripts</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-indigo-400 text-[10px]"></i><span>SQL & Relational Databases</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-indigo-400 text-[10px]"></i><span>Firebase & Zero-Server Deployment</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-indigo-400 text-[10px]"></i><span>LLM APIs (Gemini & Ollama Prompting)</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-indigo-400 text-[10px]"></i><span>Git & GitHub Version Control</span></li>
-          </ul>
-        </div>
-
-        <!-- Category 4: Business & Languages -->
-        <div class="glass-card rounded-3xl p-6 space-y-4 border-t-2 border-t-purple-400">
-          <div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl">
-            <i class="fa-solid fa-briefcase"></i>
-          </div>
-          <div>
-            <h3 class="text-lg font-bold font-heading text-white">Business & Languages</h3>
-            <p class="text-[11px] font-mono text-purple-400">Enterprise Workflows</p>
-          </div>
-          <ul class="space-y-2 text-xs text-slate-300 font-mono">
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-purple-400 text-[10px]"></i><span>Enterprise Resource Planning (ERP) Flows</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-purple-400 text-[10px]"></i><span>MS Excel (Formulas & Pivot Tables)</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-purple-400 text-[10px]"></i><span>MS Word & PowerPoint Reporting</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-purple-400 text-[10px]"></i><span>Commercial Video Production</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-purple-400 text-[10px]"></i><span>English (MUET Band 4.0 - Fluent)</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-purple-400 text-[10px]"></i><span>Chinese (Mandarin / Cantonese Native)</span></li>
-            <li class="flex items-center space-x-2"><i class="fa-solid fa-chevron-right text-purple-400 text-[10px]"></i><span>Bahasa Melayu (Professional Working)</span></li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==================== FEATURED TECHNICAL PROJECTS ==================== -->
-    <section id="projects" class="py-20 border-t border-slate-800/80">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
-        <div class="max-w-2xl">
-          <span class="px-3.5 py-1.5 rounded-full gradient-badge text-xs font-mono text-cyan-400 font-semibold" data-i18n="projects_badge">
-            Portfolio & Engineering
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold font-heading text-white mt-4 tracking-tight" data-i18n="projects_heading">
-            Featured Technical Projects
-          </h2>
-        </div>
-
-        <div class="flex flex-wrap gap-2 mt-6 md:mt-0">
-          <span class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950 font-mono">React 19 • AI APIs • Production Web</span>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-        <!-- Project 1: AI-Powered No-Code Web Builder (UIXUPRO) -->
-        <div class="project-card glass-card rounded-3xl overflow-hidden group border border-indigo-500/30 hover:border-indigo-400/60 transition-all flex flex-col justify-between">
-          <div>
-            <div class="h-60 bg-gradient-to-tr from-slate-950 via-indigo-950/80 to-slate-900 relative overflow-hidden flex flex-col items-center justify-center p-6 border-b border-slate-800 group-hover:scale-[1.01] transition-transform">
-              <!-- Grid and Glow accents -->
-              <div class="absolute inset-0 bg-[radial-gradient(#6366f1_1px,transparent_1px)] [background-size:16px_16px] opacity-25"></div>
-              <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-xs font-mono text-indigo-300 border border-indigo-500/30 flex items-center space-x-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>LIVE WEB APPLICATION</span>
-              </div>
-
-              <!-- Interactive Mockup Visual -->
-              <div class="z-10 text-center space-y-3 max-w-sm">
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-500 to-indigo-600 p-0.5 shadow-xl shadow-indigo-500/30 mx-auto">
-                  <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-cyan-400 text-2xl">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                  </div>
-                </div>
-                <div>
-                  <h4 class="font-heading font-black text-xl text-white tracking-wide">UIXUPRO Web Builder</h4>
-                  <p class="text-xs font-mono text-cyan-400">shanyong777.github.io/uixupro</p>
-                </div>
-                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-[11px] font-mono text-slate-300">
-                  <i class="fa-solid fa-robot text-purple-400"></i>
-                  <span>Prompt &rarr; Live Responsive UI</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="p-7 space-y-4">
-              <div>
-                <span class="text-xs font-mono uppercase text-indigo-400 font-semibold block mb-1">Final Year Project (FYP) • Automated Full-Stack</span>
-                <h3 class="text-2xl font-bold font-heading text-white group-hover:text-indigo-400 transition-colors">AI-Powered No-Code Web Builder (UIXUPRO)</h3>
-              </div>
-
-              <p class="text-sm text-slate-300 leading-relaxed">
-                Engineered a full-stack automated web builder utilizing React 19, Vite, Tailwind CSS, and Firebase. Integrated Google Gemini & Ollama APIs to convert natural language prompts into live responsive layouts with zero-server static hosting deployment.
-              </p>
-
-              <div class="flex flex-wrap gap-2 pt-2">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-xs font-mono text-indigo-300 border border-slate-800">React 19</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-xs font-mono text-indigo-300 border border-slate-800">Vite</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-xs font-mono text-indigo-300 border border-slate-800">Tailwind CSS</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-xs font-mono text-indigo-300 border border-slate-800">Firebase</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-xs font-mono text-cyan-300 border border-slate-800">Google Gemini API</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-xs font-mono text-purple-300 border border-slate-800">Ollama API</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-xs font-mono text-slate-300 border border-slate-800">Zero-Server Static Deploy</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="p-7 pt-0">
-            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
-              <a href="https://shanyong777.github.io/uixupro" target="_blank" onclick="sound.playClick()" class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl font-semibold text-xs bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-slate-950 transition-all shadow-md shadow-indigo-500/20 hover:scale-105">
-                <span>Launch Live App</span>
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
-              <a href="https://github.com/shanyong777/uixupro" target="_blank" class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-mono text-slate-300 border border-slate-800 transition-all">
-                <i class="fa-brands fa-github text-cyan-400"></i>
-                <span>GitHub Repo</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 2: Topper Six Enterprise Showcase Web Portal -->
-        <div class="project-card glass-card rounded-3xl overflow-hidden group border border-cyan-500/20 hover:border-cyan-400/50 transition-all flex flex-col justify-between">
-          <div>
-            <div class="h-60 bg-slate-950 relative overflow-hidden flex items-center justify-center border-b border-slate-800 cursor-pointer" onclick="openLightbox('assets/projects/toppersix_showcase.jpg', 'Topper Six Official Brand Platform (toppersix.com.my)')">
-              <img src="assets/projects/toppersix_showcase.jpg" alt="Topper Six Furniture Platform" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-              
-              <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-xs font-mono text-cyan-300 border border-cyan-500/30 flex items-center space-x-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>COMMERCIAL PRODUCTION</span>
-              </div>
-
-              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                <span class="text-xs font-mono text-white/90 bg-slate-900/80 backdrop-blur px-2.5 py-1 rounded-lg border border-slate-700">
-                  <i class="fa-solid fa-globe text-cyan-400 mr-1.5"></i>toppersix.com.my
-                </span>
-                <span class="text-[11px] text-cyan-300 font-mono bg-black/70 px-2 py-1 rounded-md">
-                  <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Preview Image
-                </span>
-              </div>
-            </div>
-
-            <div class="p-7 space-y-4">
-              <div>
-                <span class="text-xs font-mono uppercase text-cyan-400 font-semibold block mb-1">Corporate E-Catalog & Sales Inquiries</span>
-                <h3 class="text-2xl font-bold font-heading text-white group-hover:text-cyan-400 transition-colors">Topper Six Enterprise Showcase Web Portal</h3>
-              </div>
-
-              <p class="text-sm text-slate-300 leading-relaxed">
-                Developed a production furniture e-catalog portal featuring dynamic lead generation forms, responsive mobile layouts, and modern visual UI architecture.
-              </p>
-
-              <div class="flex flex-wrap gap-2 pt-2">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-xs font-mono text-cyan-300 border border-slate-800">Production Web Portal</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-xs font-mono text-cyan-300 border border-slate-800">E-Catalog Architecture</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-xs font-mono text-cyan-300 border border-slate-800">Dynamic Lead Forms</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-xs font-mono text-cyan-300 border border-slate-800">Mobile-First UI/UX</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="p-7 pt-0">
-            <div class="pt-4 border-t border-slate-800/80">
-              <a href="https://toppersix.com.my/" target="_blank" onclick="sound.playClick()" class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl font-semibold text-xs bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-all shadow-md shadow-cyan-500/20 hover:scale-105">
-                <span>Visit Live Website</span>
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==================== EDUCATION ==================== -->
-    <section id="education" class="py-20 border-t border-slate-800/80">
-      <div class="max-w-3xl mb-16">
-        <span class="px-3.5 py-1.5 rounded-full gradient-badge text-xs font-mono text-cyan-400 font-semibold" data-i18n="edu_badge">
-          Academic Background
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold font-heading text-white mt-4 tracking-tight" data-i18n="edu_heading">
-          Education & Qualifications
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div class="glass-card rounded-3xl p-8 border-l-4 border-l-cyan-400 space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-xs border border-cyan-500/20">2023 – Present (Expected: 2026)</span>
-            <i class="fa-solid fa-graduation-cap text-cyan-400 text-xl"></i>
-          </div>
-          <h3 class="text-2xl font-bold font-heading text-white">Universiti Tunku Abdul Rahman (UTAR)</h3>
-          <p class="text-sm font-semibold text-cyan-400">Bachelor of Information Systems (Honours) Business Information Systems</p>
-          <div class="space-y-2 pt-2 border-t border-slate-800/80">
-            <span class="text-xs font-mono text-slate-400 uppercase tracking-wider block font-semibold">Coursework:</span>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-cyan-300 border border-slate-800">Enterprise Systems</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-cyan-300 border border-slate-800">Business Analytics</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-cyan-300 border border-slate-800">Relational Database Management</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-cyan-300 border border-slate-800">Web Engineering</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-[11px] font-mono text-cyan-300 border border-slate-800">IT Project Management</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass-card rounded-3xl p-8 border-l-4 border-l-indigo-400 space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 font-mono text-xs border border-indigo-500/20">2014 – 2018</span>
-            <i class="fa-solid fa-school text-indigo-400 text-xl"></i>
-          </div>
-          <h3 class="text-2xl font-bold font-heading text-white">SMK Jalan Tasek, Ipoh</h3>
-          <p class="text-sm font-semibold text-indigo-400">Sijil Pelajaran Malaysia (SPM)</p>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            Secondary education with strong foundation in mathematics, sciences, computer fundamentals, and trilingual communication skills.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CONTACT & DIRECT REACH ==================== -->
-    <section id="contact" class="py-20 border-t border-slate-800/80">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-        
-        <div class="lg:col-span-5 space-y-6">
-          <span class="px-3.5 py-1.5 rounded-full gradient-badge text-xs font-mono text-cyan-400 font-semibold" data-i18n="contact_badge">
-            Let's Connect
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold font-heading text-white tracking-tight" data-i18n="contact_heading">
-            Ready to Create Value Together
-          </h2>
-          <p class="text-slate-400 text-sm leading-relaxed" data-i18n="contact_desc">
-            Whether you need a dedicated IT systems engineer, hardware diagnostics specialist, or full-stack web developer, feel free to reach out directly via WhatsApp, Email, or GitHub.
-          </p>
-
-          <div class="space-y-4 pt-4">
-            <div class="glass-card rounded-2xl p-4 flex items-center justify-between group">
-              <div class="flex items-center space-x-3.5">
-                <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-                  <i class="fa-solid fa-envelope"></i>
-                </div>
-                <div>
-                  <span class="block text-[11px] font-mono text-slate-400">Direct Email</span>
-                  <span class="text-sm font-semibold text-white">shanyong10@gmail.com</span>
-                </div>
-              </div>
-              <button onclick="copyText('shanyong10@gmail.com')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-xs text-cyan-400 border border-slate-800 hover:border-cyan-400/50 transition-all flex items-center space-x-1">
-                <i class="fa-regular fa-copy"></i>
-                <span>Copy</span>
+              <button type="button" onclick="openResumeModal()"
+                class="inline-flex items-center justify-center gap-2 border border-bone/20 bg-surface text-bone px-6 py-3.5 rounded-sm text-xs font-medium tracking-[0.16em] uppercase hover:border-accent hover:text-accent transition-colors whitespace-nowrap">
+                <span data-i18n="cta_resume">Resume CV</span>
               </button>
             </div>
-
-            <div class="glass-card rounded-2xl p-4 flex items-center justify-between group">
-              <div class="flex items-center space-x-3.5">
-                <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-                  <i class="fa-brands fa-whatsapp"></i>
-                </div>
-                <div>
-                  <span class="block text-[11px] font-mono text-slate-400">Phone / WhatsApp</span>
-                  <span class="text-sm font-semibold text-white">+60 11-10904013</span>
-                </div>
-              </div>
-              <a href="https://wa.me/601110904013?text=Hi%20Chew%20Shan%20Yong,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect!" target="_blank" onclick="sound.playClick()" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-xs text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 transition-all flex items-center space-x-1">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                <span>Chat</span>
-              </a>
-            </div>
-
-            <div class="glass-card rounded-2xl p-4 flex items-center justify-between group">
-              <div class="flex items-center space-x-3.5">
-                <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
-                  <i class="fa-brands fa-github"></i>
-                </div>
-                <div>
-                  <span class="block text-[11px] font-mono text-slate-400">GitHub Profile</span>
-                  <span class="text-sm font-semibold text-white">github.com/shanyong777</span>
-                </div>
-              </div>
-              <a href="https://github.com/shanyong777" target="_blank" class="px-3 py-1.5 rounded-lg bg-indigo-500/20 text-xs text-indigo-300 border border-indigo-500/40 hover:bg-indigo-500/30 transition-all flex items-center space-x-1">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                <span>Visit</span>
-              </a>
-            </div>
-
-            <div class="glass-card rounded-2xl p-4 flex items-center space-x-3.5">
-              <div class="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
-                <i class="fa-solid fa-location-dot"></i>
-              </div>
-              <div>
-                <span class="block text-[11px] font-mono text-slate-400">Location & Mobility</span>
-                <span class="text-xs font-semibold text-slate-200">Ipoh, Perak (Own Transport • Available for Remote & Hybrid)</span>
-              </div>
-            </div>
           </div>
         </div>
 
-        <div class="lg:col-span-7">
-          <form onsubmit="handleContactSubmit(event)" class="glass-card rounded-3xl p-8 space-y-6 border border-cyan-500/20">
-            <h3 class="text-2xl font-bold font-heading text-white">Send a Direct Message</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="space-y-2">
-                <label class="text-xs font-mono text-slate-300">Your Name</label>
-                <input id="form-name" type="text" required placeholder="e.g. Alex Tan" class="w-full bg-slate-950/80 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400">
-              </div>
-              <div class="space-y-2">
-                <label class="text-xs font-mono text-slate-300">Your Email / WhatsApp</label>
-                <input id="form-email" type="text" required placeholder="e.g. alex@company.com" class="w-full bg-slate-950/80 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400">
-              </div>
+        <!-- Interactive Workstation Showcase Canvas -->
+        <div class="relative rounded-sm overflow-hidden border border-bone/15 bg-surface shadow-2xl">
+          <div class="relative aspect-[16/10] sm:aspect-[21/9] w-full overflow-hidden">
+            <img src="assets/hero-workstation.jpg"
+              alt="Minimalist matte-black IT systems and web engineering workstation"
+              class="w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/75 via-obsidian/10 to-obsidian/20"></div>
+
+            <!-- Canvas Hint -->
+            <div
+              class="absolute top-4 left-4 sm:top-6 sm:left-6 z-20 bg-obsidian/85 backdrop-blur-md border border-bone/15 px-3.5 py-1.5 rounded-sm text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-bone/90"
+              data-i18n="canvas_hint">
+              Select any + node to inspect stack
             </div>
-            <div class="space-y-2">
-              <label class="text-xs font-mono text-slate-300">Message / Opportunity Details</label>
-              <textarea id="form-message" rows="4" required placeholder="Hi Chew Shan Yong, we have an exciting project / opportunity..." class="w-full bg-slate-950/80 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400 resize-none"></textarea>
-            </div>
-            <button type="submit" class="w-full py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-slate-950 shadow-lg shadow-cyan-500/25 hover:scale-[1.02] transition-all flex items-center justify-center space-x-2">
-              <i class="fa-solid fa-paper-plane"></i>
-              <span>Send Message</span>
+
+            <!-- Hotspot Nodes -->
+            <button type="button" onclick="selectHotspot(0)" data-hotspot="0" style="left: 68%; top: 47%;"
+              aria-label="Inspect Web Engineering"
+              class="hotspot-btn active absolute -translate-x-1/2 -translate-y-1/2 z-20">
+              <span
+                class="hotspot-ring relative flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full border transition-all duration-300">
+                <svg class="hotspot-plus w-4 h-4 transition-transform duration-300" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </span>
             </button>
-          </form>
+
+            <button type="button" onclick="selectHotspot(1)" data-hotspot="1" style="left: 88%; top: 68%;"
+              aria-label="Inspect Enterprise Infrastructure"
+              class="hotspot-btn absolute -translate-x-1/2 -translate-y-1/2 z-20">
+              <span
+                class="hotspot-ring relative flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full border transition-all duration-300">
+                <svg class="hotspot-plus w-4 h-4 transition-transform duration-300" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" onclick="selectHotspot(2)" data-hotspot="2" style="left: 55%; top: 73%;"
+              aria-label="Inspect Enterprise MIS & Support"
+              class="hotspot-btn absolute -translate-x-1/2 -translate-y-1/2 z-20">
+              <span
+                class="hotspot-ring relative flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full border transition-all duration-300">
+                <svg class="hotspot-plus w-4 h-4 transition-transform duration-300" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </span>
+            </button>
+
+            <!-- Desktop Floating Inspection Card -->
+            <div id="hotspot-card"
+              class="hidden sm:flex absolute bottom-6 left-6 z-20 bg-obsidian/92 backdrop-blur-xl border border-bone/15 rounded-sm p-5 items-center justify-between gap-6 shadow-2xl max-w-md">
+              <div class="min-w-0">
+                <p id="hotspot-tag" class="text-[10px] tracking-[0.2em] uppercase text-accent font-semibold mb-1">
+                  01 · WEB ENGINEERING
+                </p>
+                <p id="hotspot-title" class="font-display text-2xl text-bone font-normal leading-tight">
+                  Web Application Engineering
+                </p>
+                <p id="hotspot-sub" class="text-xs text-stone mt-1">
+                  React, Vite, Tailwind CSS, Firebase &amp; Commercial Portals
+                </p>
+              </div>
+              <a id="hotspot-link" href="#work" aria-label="Jump to section"
+                class="w-10 h-10 rounded-sm bg-bone text-obsidian flex items-center justify-center hover:bg-accent transition-colors shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Mobile Inspection Strip -->
+          <div class="sm:hidden bg-surface border-t border-bone/10 p-4 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <p id="hotspot-tag-m" class="text-[10px] tracking-[0.2em] uppercase text-accent font-semibold">
+                01 · WEB ENGINEERING
+              </p>
+              <p id="hotspot-title-m" class="font-display text-xl text-bone truncate">Web Application Engineering</p>
+              <p id="hotspot-sub-m" class="text-xs text-stone truncate">React, Vite, Tailwind CSS &amp; Commercial Portals</p>
+            </div>
+            <a id="hotspot-link-m" href="#work" aria-label="Jump to section"
+              class="w-10 h-10 rounded-sm bg-bone text-obsidian flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- ==================== COMPANY LOGOS STRIP (NEC & TOPPER SIX) ==================== -->
+    <section aria-label="Organizations Worked With" class="bg-surface/65 border-b border-bone/10 py-8 sm:py-10 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 sm:gap-10">
+        <p class="text-[11px] tracking-[0.22em] uppercase text-stone whitespace-nowrap" data-i18n="trust_label">
+          Experience With
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-10 sm:gap-16">
+          <!-- Official NEC Logo -->
+          <a href="#experience" aria-label="NEC Corporation of Malaysia"
+            class="opacity-85 hover:opacity-100 transition-opacity flex items-center">
+            <img src="assets/logos/nec-logo.svg" alt="NEC Corporation of Malaysia" class="h-6 sm:h-7 w-auto" />
+          </a>
+
+          <span class="hidden sm:block h-6 w-px bg-bone/15" aria-hidden="true"></span>
+
+          <!-- Official Topper Six Logo -->
+          <a href="https://toppersix.com.my" target="_blank" rel="noopener noreferrer" aria-label="Topper Six Sdn Bhd"
+            class="opacity-85 hover:opacity-100 transition-opacity flex items-center gap-3">
+            <img src="assets/logos/toppersix-logo.png" alt="Topper Six Logo" class="h-8 sm:h-9 w-auto object-contain" />
+            <span class="font-display text-lg sm:text-xl tracking-[0.18em] text-bone font-medium">TOPPER SIX</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 01. PROFILE & ABOUT ME ==================== -->
+    <section id="about" class="py-20 sm:py-28 px-4 sm:px-6 border-b border-bone/10">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="mb-12 pb-6 border-b border-bone/12 max-w-2xl">
+          <p class="text-accent text-xs tracking-[0.26em] uppercase font-semibold mb-2.5" data-i18n="prof_eyebrow">
+            01 · Profile &amp; About Me
+          </p>
+          <h2 class="font-display text-4xl sm:text-5xl font-normal text-bone leading-[1.06]"
+            data-i18n="prof_heading">
+            Background &amp; Education
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+          <!-- Portrait + Quick Facts Card -->
+          <div class="reveal lg:col-span-4 bg-surface border border-bone/10 rounded-sm overflow-hidden">
+            <div class="aspect-square w-full overflow-hidden">
+              <img src="assets/profile_office.jpg" alt="Chew Shan Yong Portrait"
+                class="w-full h-full object-cover object-[center_85%]" />
+            </div>
+            <div class="p-5 grid grid-cols-2 gap-4 border-t border-bone/10 text-xs">
+              <div>
+                <p class="text-[10px] tracking-[0.16em] uppercase text-stone">Location</p>
+                <p class="text-bone font-medium mt-0.5">Ipoh, Perak</p>
+              </div>
+              <div>
+                <p class="text-[10px] tracking-[0.16em] uppercase text-stone">Mobility</p>
+                <p class="text-bone font-medium mt-0.5">Own Transport</p>
+              </div>
+              <div>
+                <p class="text-[10px] tracking-[0.16em] uppercase text-stone">Graduation</p>
+                <p class="text-accent font-medium mt-0.5">January 2027</p>
+              </div>
+              <div>
+                <p class="text-[10px] tracking-[0.16em] uppercase text-stone">English</p>
+                <p class="text-bone font-medium mt-0.5">MUET Band 4.0</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bio + Education + Languages Panel -->
+          <div class="reveal lg:col-span-8 space-y-6">
+            <div class="bg-surface border border-bone/10 rounded-sm p-6 sm:p-8">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                <h3 class="font-display text-3xl sm:text-4xl font-normal text-bone">
+                  Universiti Tunku Abdul Rahman (UTAR)
+                </h3>
+                <span class="text-xs tracking-[0.16em] uppercase text-accent">2023 &ndash; Jan 2027</span>
+              </div>
+              <p class="text-bone/90 text-sm font-medium mb-4">
+                Bachelor of Information Systems (Honours) · Business Information Systems
+              </p>
+              <p class="text-stone text-sm leading-relaxed mb-5" data-i18n="prof_bio">
+                Combining corporate IT Support &amp; MIS operations at NEC Corporation of Malaysia with commercial React web development, SQL/ERP automation (Inistate), and hands-on hardware diagnostics.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-4 border-t border-bone/10">
+                <span class="skill-pill">Enterprise Systems</span>
+                <span class="skill-pill">Database Architecture (SQL)</span>
+                <span class="skill-pill">Business Analytics</span>
+                <span class="skill-pill">Web Engineering</span>
+                <span class="skill-pill">IT Project Management</span>
+              </div>
+            </div>
+
+            <!-- Languages Bar -->
+            <div class="bg-surface border border-bone/10 rounded-sm p-6 sm:p-7">
+              <p class="text-xs tracking-[0.2em] uppercase text-stone mb-4" data-i18n="lang_heading">Languages</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-elevated/80 border border-bone/10 rounded-sm p-3.5">
+                  <p class="text-bone text-sm font-medium">English</p>
+                  <p class="text-accent text-xs mt-0.5">MUET Band 4.0</p>
+                </div>
+                <div class="bg-elevated/80 border border-bone/10 rounded-sm p-3.5">
+                  <p class="text-bone text-sm font-medium">Mandarin</p>
+                  <p class="text-stone text-xs mt-0.5">Native</p>
+                </div>
+                <div class="bg-elevated/80 border border-bone/10 rounded-sm p-3.5">
+                  <p class="text-bone text-sm font-medium">Cantonese</p>
+                  <p class="text-stone text-xs mt-0.5">Fluent</p>
+                </div>
+                <div class="bg-elevated/80 border border-bone/10 rounded-sm p-3.5">
+                  <p class="text-bone text-sm font-medium">Bahasa Melayu</p>
+                  <p class="text-stone text-xs mt-0.5">Proficient</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02. WORK EXPERIENCE (EXPANDABLE DROPDOWNS WITH LOGOS) ==================== -->
+    <section id="experience" class="py-20 sm:py-28 px-4 sm:px-6 border-b border-bone/10 bg-surface/40">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-6 border-b border-bone/12">
+          <div>
+            <p class="text-accent text-xs tracking-[0.26em] uppercase font-semibold mb-2.5" data-i18n="exp_eyebrow">
+              02 · Work Experience
+            </p>
+            <h2 class="font-display text-4xl sm:text-5xl font-normal text-bone leading-[1.06]"
+              data-i18n="exp_heading">
+              Career Timeline
+            </h2>
+          </div>
+          <button type="button" id="exp-toggle-all" onclick="toggleAllAccordions('experience')"
+            class="self-start sm:self-auto px-4 py-2 rounded-sm border border-bone/15 text-[11px] font-medium tracking-[0.16em] uppercase text-stone hover:text-bone hover:border-accent/50 transition-colors"
+            data-i18n="btn_expand_all">
+            Expand All
+          </button>
+        </div>
+
+        <div class="space-y-3" data-accordion-group="experience">
+
+          <!-- Dropdown 1: NEC Corporation of Malaysia (Open by default) -->
+          <article class="accordion-item is-open reveal bg-surface border border-bone/10 rounded-sm overflow-hidden transition-colors hover:border-bone/25">
+            <button type="button" onclick="toggleAccordion(this)" aria-expanded="true" aria-controls="exp-panel-1"
+              class="w-full text-left px-5 sm:px-7 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer">
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="h-11 w-28 sm:w-32 px-3 rounded-sm bg-obsidian border border-bone/15 flex items-center justify-center shrink-0">
+                  <img src="assets/logos/nec-logo.svg" alt="NEC Corporation of Malaysia" class="h-4 w-auto" />
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <h3 class="font-display text-xl sm:text-2xl font-normal text-bone leading-tight truncate">
+                      NEC Corporation of Malaysia Sdn Bhd
+                    </h3>
+                    <span
+                      class="text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 rounded-sm bg-elevated border border-accent/35 text-accent shrink-0">
+                      Enterprise IT
+                    </span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-stone">
+                    <span class="text-bone/90 font-medium" data-i18n="exp1_role">ISDT Intern (IT Support &amp; MIS)</span>
+                    <span class="mx-1.5 text-bone/25">·</span>
+                    <span>Kuala Lumpur</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pl-0 sm:pl-4">
+                <span class="text-xs text-accent font-medium tracking-wide whitespace-nowrap">Oct 2026 &ndash; Present</span>
+                <span
+                  class="accordion-icon w-8 h-8 rounded-sm border border-bone/15 flex items-center justify-center text-stone transition-all duration-300 shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+
+            <div id="exp-panel-1" class="accordion-content">
+              <div class="overflow-hidden">
+                <div class="px-5 sm:px-7 pb-6 pt-5 border-t border-bone/10 grid grid-cols-1 sm:grid-cols-2 gap-4 bg-obsidian/35">
+                  <div class="bg-elevated/70 border border-bone/10 rounded-sm p-4">
+                    <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-accent mb-1.5" data-i18n="exp1_c1">
+                      Endpoint Rollout
+                    </p>
+                    <p class="text-xs sm:text-sm text-stone leading-relaxed" data-i18n="exp1_b1">
+                      Executed standardized laptop rollouts via master OS image &amp; network cloning, configuring Windows 10/11, Active Directory (OU/GPO), Microsoft 365, and SAP.
+                    </p>
+                  </div>
+                  <div class="bg-elevated/70 border border-bone/10 rounded-sm p-4">
+                    <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-accent mb-1.5" data-i18n="exp1_c2">
+                      Helpdesk &amp; Synology NAS
+                    </p>
+                    <p class="text-xs sm:text-sm text-stone leading-relaxed" data-i18n="exp1_b2">
+                      Resolved VPN, Wi-Fi/network, software, and email delivery issues (escalating to APAC IT), and managed Synology NAS shared folder read/modify permissions.
+                    </p>
+                  </div>
+                  <div class="bg-elevated/70 border border-bone/10 rounded-sm p-4">
+                    <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-accent mb-1.5" data-i18n="exp1_c3">
+                      SAP IT Procurement
+                    </p>
+                    <p class="text-xs sm:text-sm text-stone leading-relaxed" data-i18n="exp1_b3">
+                      Requested supplier quotations, coordinated hardware warranty replacements, and prepared Purchase Requisitions (PR) in SAP.
+                    </p>
+                  </div>
+                  <div class="bg-elevated/70 border border-bone/10 rounded-sm p-4">
+                    <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-accent mb-1.5" data-i18n="exp1_c4">
+                      ITAM &amp; Secure Wipe
+                    </p>
+                    <p class="text-xs sm:text-sm text-stone leading-relaxed" data-i18n="exp1_b4">
+                      Maintained IT asset inventory records (specs, serial numbers, assignees) and performed secure data wiping prior to laptop redeployment.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dropdown 2: Topper Six Sdn Bhd -->
+          <article class="accordion-item reveal bg-surface border border-bone/10 rounded-sm overflow-hidden transition-colors hover:border-bone/25">
+            <button type="button" onclick="toggleAccordion(this)" aria-expanded="false" aria-controls="exp-panel-2"
+              class="w-full text-left px-5 sm:px-7 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer">
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="h-11 w-28 sm:w-32 px-2.5 rounded-sm bg-obsidian border border-bone/15 flex items-center justify-center gap-2 shrink-0">
+                  <img src="assets/logos/toppersix-logo.png" alt="Topper Six Logo" class="h-5 w-auto object-contain" />
+                  <span class="font-display text-xs tracking-[0.12em] text-bone font-medium">TOPPER SIX</span>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <h3 class="font-display text-xl sm:text-2xl font-normal text-bone leading-tight truncate">
+                      Topper Six Sdn Bhd
+                    </h3>
+                    <span
+                      class="text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 rounded-sm bg-elevated border border-accent/35 text-accent shrink-0">
+                      Web Dev
+                    </span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-stone">
+                    <span class="text-bone/90 font-medium" data-i18n="exp2_role">Web Developer (Part-time)</span>
+                    <span class="mx-1.5 text-bone/25">·</span>
+                    <span>Ipoh, Perak (Hybrid)</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pl-0 sm:pl-4">
+                <span class="text-xs text-accent font-medium tracking-wide whitespace-nowrap">Feb 2026 &ndash; Present</span>
+                <span
+                  class="accordion-icon w-8 h-8 rounded-sm border border-bone/15 flex items-center justify-center text-stone transition-all duration-300 shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+
+            <div id="exp-panel-2" class="accordion-content">
+              <div class="overflow-hidden">
+                <div class="px-5 sm:px-7 pb-6 pt-5 border-t border-bone/10 grid grid-cols-1 sm:grid-cols-2 gap-4 bg-obsidian/35">
+                  <div class="bg-elevated/70 border border-bone/10 rounded-sm p-4">
+                    <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-accent mb-1.5" data-i18n="exp2_c1">
+                      Production Web App
+                    </p>
+                    <p class="text-xs sm:text-sm text-stone leading-relaxed" data-i18n="exp2_b1">
+                      Built, launched, and maintained the responsive company web application (toppersix.com.my) using React, Vite, Tailwind CSS, and JavaScript.
+                    </p>
+                  </div>
+                  <div class="bg-elevated/70 border border-bone/10 rounded-sm p-4">
+                    <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-accent mb-1.5" data-i18n="exp2_c2">
+                      Catalog &amp; Trilingual UX
+                    </p>
+                    <p class="text-xs sm:text-sm text-stone leading-relaxed" data-i18n="exp2_b2">
+                      Engineered interactive product catalog pages, trilingual content switching (EN / BM / 中文), and ongoing feature updates and bug fixes.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dropdown 3: Independent IT Support -->
+          <article class="accordion-item reveal bg-surface border border-bone/10 rounded-sm overflow-hidden transition-colors hover:border-bone/25">
+            <button type="button" onclick="toggleAccordion(this)" aria-expanded="false" aria-controls="exp-panel-3"
+              class="w-full text-left px-5 sm:px-7 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer">
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="h-11 w-28 sm:w-32 px-2.5 rounded-sm bg-obsidian border border-bone/15 flex items-center justify-center gap-2 text-accent shrink-0">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <rect x="9" y="9" width="6" height="6" />
+                    <line x1="9" y1="1" x2="9" y2="4" />
+                    <line x1="15" y1="1" x2="15" y2="4" />
+                    <line x1="9" y1="20" x2="9" y2="23" />
+                    <line x1="15" y1="20" x2="15" y2="23" />
+                  </svg>
+                  <span class="text-[10px] font-semibold tracking-[0.12em] uppercase text-bone">Freelance</span>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <h3 class="font-display text-xl sm:text-2xl font-normal text-bone leading-tight truncate">
+                      Independent IT Support
+                    </h3>
+                    <span
+                      class="text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 rounded-sm bg-elevated border border-accent/35 text-accent shrink-0">
+                      Hardware
+                    </span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-stone">
+                    <span class="text-bone/90 font-medium" data-i18n="exp3_role">IT Support &amp; Hardware Technician</span>
+                    <span class="mx-1.5 text-bone/25">·</span>
+                    <span>Ipoh, Perak</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pl-0 sm:pl-4">
+                <span class="text-xs text-accent font-medium tracking-wide whitespace-nowrap">2022 &ndash; Present</span>
+                <span
+                  class="accordion-icon w-8 h-8 rounded-sm border border-bone/15 flex items-center justify-center text-stone transition-all duration-300 shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+
+            <div id="exp-panel-3" class="accordion-content">
+              <div class="overflow-hidden">
+                <div class="px-5 sm:px-7 pb-6 pt-5 border-t border-bone/10 grid grid-cols-1 sm:grid-cols-2 gap-4 bg-obsidian/35">
+                  <div class="bg-elevated/70 border border-bone/10 rounded-sm p-4">
+                    <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-accent mb-1.5" data-i18n="exp3_c1">
+                      Bare-Metal Diagnostics
+                    </p>
+                    <p class="text-xs sm:text-sm text-stone leading-relaxed" data-i18n="exp3_b1">
+                      Assembled, upgraded, and repaired 100+ custom desktop PCs, diagnosing POST/BSOD hardware faults, thermal bottlenecks, and driver conflicts.
+                    </p>
+                  </div>
+                  <div class="bg-elevated/70 border border-bone/10 rounded-sm p-4">
+                    <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-accent mb-1.5" data-i18n="exp3_c2">
+                      OS, LAN &amp; Remote Support
+                    </p>
+                    <p class="text-xs sm:text-sm text-stone leading-relaxed" data-i18n="exp3_b2">
+                      Delivered Windows 10/11 &amp; Linux installations, data backup/recovery, SOHO router/LAN setup, and remote assistance via AnyDesk and TeamViewer.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03. SELECTED WORK (CATEGORIZED WITH FILTER TABS) ==================== -->
+    <section id="work" class="py-20 sm:py-28 px-4 sm:px-6 border-b border-bone/10">
+      <div class="max-w-7xl mx-auto">
+
+        <!-- Header + Category Filter Pills -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-bone/12">
+          <div>
+            <p class="text-accent text-xs tracking-[0.26em] uppercase font-semibold mb-2.5" data-i18n="work_eyebrow">
+              03 · Selected Work
+            </p>
+            <h2 class="font-display text-4xl sm:text-5xl font-normal text-bone leading-[1.06]"
+              data-i18n="work_heading">
+              Projects &amp; Delivery
+            </h2>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by category">
+            <button type="button" role="tab" aria-selected="true" data-work-filter="all" onclick="filterWork('all')"
+              class="work-tab active px-4 py-2 rounded-sm text-xs font-medium tracking-[0.14em] uppercase border transition-colors"
+              data-i18n="tab_all">
+              All
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-work-filter="web" onclick="filterWork('web')"
+              class="work-tab px-4 py-2 rounded-sm text-xs font-medium tracking-[0.14em] uppercase border transition-colors"
+              data-i18n="tab_web">
+              Web Engineering
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-work-filter="enterprise"
+              onclick="filterWork('enterprise')"
+              class="work-tab px-4 py-2 rounded-sm text-xs font-medium tracking-[0.14em] uppercase border transition-colors"
+              data-i18n="tab_enterprise">
+              Enterprise IT
+            </button>
+          </div>
+        </div>
+
+        <!-- Clean 3-Column Uniform Categorized Project Grid -->
+        <div id="work-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+
+          <!-- Card 1: Topper Six (Web Engineering) -->
+          <article data-work-category="web"
+            class="work-card reveal group flex flex-col justify-between bg-surface rounded-sm overflow-hidden border border-bone/10 hover:border-accent/55 transition-colors duration-300">
+            <div>
+              <a href="https://toppersix.com.my" target="_blank" rel="noopener noreferrer"
+                class="block relative aspect-[16/10] w-full overflow-hidden bg-elevated">
+                <img src="assets/projects/toppersix_interior.png"
+                  alt="Topper Six Furniture e-commerce showcase platform"
+                  class="w-full h-full object-cover object-center scale-[1.07] group-hover:scale-[1.12] transition-transform duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/20 to-transparent"></div>
+                <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                  <span
+                    class="inline-flex items-center gap-2 bg-obsidian/80 backdrop-blur-md px-2.5 py-1.5 rounded-sm border border-bone/15">
+                    <img src="assets/logos/toppersix-logo.png" alt="Topper Six" class="h-4 w-auto object-contain" />
+                    <span class="text-[10px] tracking-[0.16em] uppercase text-bone">Topper Six</span>
+                  </span>
+                  <span
+                    class="text-[10px] tracking-[0.16em] uppercase text-accent bg-obsidian/80 backdrop-blur-md px-2.5 py-1.5 rounded-sm border border-accent/30"
+                    data-i18n="cat_web">
+                    Web Engineering
+                  </span>
+                </div>
+              </a>
+
+              <div class="p-6">
+                <h3 class="font-display text-2xl sm:text-3xl font-normal text-bone leading-tight mb-2.5"
+                  data-i18n="proj1_title">
+                  Topper Six Furniture Platform
+                </h3>
+                <p class="text-stone text-sm leading-relaxed" data-i18n="proj1_desc">
+                  Mobile-first catalog with interactive hotspots, 0% installment calculator (6/12/24 mo), trilingual switching (EN/BM/中文), and WhatsApp inquiry links.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-4 border-t border-bone/10 flex items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5 text-[10px] tracking-[0.1em] uppercase text-stone">
+                <span class="px-2 py-1 bg-elevated border border-bone/10 rounded-sm">React</span>
+                <span class="px-2 py-1 bg-elevated border border-bone/10 rounded-sm">Tailwind</span>
+                <span class="px-2 py-1 bg-elevated border border-bone/10 rounded-sm">Vite</span>
+              </div>
+              <a href="https://toppersix.com.my" target="_blank" rel="noopener noreferrer"
+                class="text-[11px] font-medium tracking-[0.14em] uppercase text-accent hover:text-accentHover inline-flex items-center gap-1 whitespace-nowrap">
+                <span>toppersix.com.my</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: NEC Enterprise Rollout (Enterprise IT) -->
+          <article data-work-category="enterprise"
+            class="work-card reveal group flex flex-col justify-between bg-surface rounded-sm overflow-hidden border border-bone/10 hover:border-accent/55 transition-colors duration-300">
+            <div>
+              <a href="#experience"
+                class="block relative aspect-[16/10] w-full overflow-hidden bg-elevated p-5 flex flex-col justify-between border-b border-bone/10">
+                <div class="flex items-center justify-between gap-2">
+                  <span
+                    class="inline-flex items-center bg-obsidian/90 px-3 py-1.5 rounded-sm border border-bone/15">
+                    <img src="assets/logos/nec-logo.svg" alt="NEC" class="h-3.5 w-auto" />
+                  </span>
+                  <span
+                    class="text-[10px] tracking-[0.16em] uppercase text-accent bg-obsidian/90 px-2.5 py-1.5 rounded-sm border border-accent/30"
+                    data-i18n="cat_enterprise">
+                    Enterprise IT
+                  </span>
+                </div>
+
+                <!-- Clean 2x2 Architecture Summary inside Card Media -->
+                <div class="grid grid-cols-2 gap-2.5 mt-4">
+                  <div class="bg-obsidian/70 border border-bone/10 rounded-sm p-3">
+                    <p class="text-[10px] tracking-[0.14em] uppercase text-accent">Deployment</p>
+                    <p class="text-xs text-bone mt-0.5 font-medium">OS &amp; Network Cloning</p>
+                  </div>
+                  <div class="bg-obsidian/70 border border-bone/10 rounded-sm p-3">
+                    <p class="text-[10px] tracking-[0.14em] uppercase text-accent">Identity</p>
+                    <p class="text-xs text-bone mt-0.5 font-medium">AD (OU/GPO) &amp; M365</p>
+                  </div>
+                  <div class="bg-obsidian/70 border border-bone/10 rounded-sm p-3">
+                    <p class="text-[10px] tracking-[0.14em] uppercase text-accent">Storage</p>
+                    <p class="text-xs text-bone mt-0.5 font-medium">Synology NAS ACLs</p>
+                  </div>
+                  <div class="bg-obsidian/70 border border-bone/10 rounded-sm p-3">
+                    <p class="text-[10px] tracking-[0.14em] uppercase text-accent">Operations</p>
+                    <p class="text-xs text-bone mt-0.5 font-medium">SAP PR &amp; ITAM</p>
+                  </div>
+                </div>
+              </a>
+
+              <div class="p-6">
+                <h3 class="font-display text-2xl sm:text-3xl font-normal text-bone leading-tight mb-2.5"
+                  data-i18n="proj3_title">
+                  Enterprise Rollout &amp; MIS Ops
+                </h3>
+                <p class="text-stone text-sm leading-relaxed" data-i18n="proj3_desc">
+                  Standardized corporate laptop provisioning, Active Directory policy setup, Synology NAS folder governance, and SAP Purchase Requisitions at NEC Malaysia.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-4 border-t border-bone/10 flex items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5 text-[10px] tracking-[0.1em] uppercase text-stone">
+                <span class="px-2 py-1 bg-elevated border border-bone/10 rounded-sm">Active Directory</span>
+                <span class="px-2 py-1 bg-elevated border border-bone/10 rounded-sm">SAP</span>
+                <span class="px-2 py-1 bg-elevated border border-bone/10 rounded-sm">NAS</span>
+              </div>
+              <a href="#experience"
+                class="text-[11px] font-medium tracking-[0.14em] uppercase text-accent hover:text-accentHover inline-flex items-center gap-1 whitespace-nowrap">
+                <span data-i18n="view_details">Details</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="19" x2="12" y2="5" />
+                  <polyline points="5 12 12 5 19 12" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3: UIXUPro (Web Engineering) -->
+          <article data-work-category="web"
+            class="work-card reveal group flex flex-col justify-between bg-surface rounded-sm overflow-hidden border border-bone/10 hover:border-accent/55 transition-colors duration-300">
+            <div>
+              <a href="https://shanyong777.github.io/uixupro" target="_blank" rel="noopener noreferrer"
+                class="block relative aspect-[16/10] w-full overflow-hidden bg-[#0A0E1A]">
+                <img src="assets/projects/uixupro_preview.png" alt="UIXUPro AI-powered no-code web builder preview"
+                  class="w-full h-full object-contain object-bottom pt-10 px-3 pb-1 group-hover:scale-[1.03] transition-transform duration-700" />
+                <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-obsidian/80 to-transparent pointer-events-none"></div>
+                <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                  <span
+                    class="inline-flex items-center gap-1.5 bg-obsidian/85 backdrop-blur-md px-2.5 py-1.5 rounded-sm border border-bone/15 text-[10px] tracking-[0.16em] uppercase text-bone">
+                    FYP · UIXUPro
+                  </span>
+                  <span
+                    class="text-[10px] tracking-[0.16em] uppercase text-accent bg-obsidian/85 backdrop-blur-md px-2.5 py-1.5 rounded-sm border border-accent/30"
+                    data-i18n="cat_web">
+                    Web Engineering
+                  </span>
+                </div>
+              </a>
+
+              <div class="p-6">
+                <h3 class="font-display text-2xl sm:text-3xl font-normal text-bone leading-tight mb-2.5"
+                  data-i18n="proj2_title">
+                  UIXUPro AI Web Builder
+                </h3>
+                <p class="text-stone text-sm leading-relaxed" data-i18n="proj2_desc">
+                  Final Year Project built with React, Vite, Tailwind CSS, and Firebase, integrating Google Gemini and Ollama APIs for real-time prompt-to-layout generation.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-4 border-t border-bone/10 flex items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5 text-[10px] tracking-[0.1em] uppercase text-stone">
+                <span class="px-2 py-1 bg-elevated border border-bone/10 rounded-sm">Firebase</span>
+                <span class="px-2 py-1 bg-elevated border border-bone/10 rounded-sm">Gemini</span>
+                <span class="px-2 py-1 bg-elevated border border-bone/10 rounded-sm">Ollama</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <a href="https://github.com/shanyong777/uixupro" target="_blank" rel="noopener noreferrer"
+                  class="text-[11px] font-medium tracking-[0.12em] uppercase text-stone hover:text-bone transition-colors">
+                  GitHub
+                </a>
+                <a href="https://shanyong777.github.io/uixupro" target="_blank" rel="noopener noreferrer"
+                  class="text-[11px] font-medium tracking-[0.14em] uppercase text-accent hover:text-accentHover inline-flex items-center gap-1 whitespace-nowrap">
+                  <span data-i18n="launch_app">Live App</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7" />
+                    <polyline points="7 7 17 7 17 17" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04. TECHNICAL SKILLS (EXPANDABLE DROPDOWNS BY DOMAIN) ==================== -->
+    <section id="skills" class="py-20 sm:py-28 px-4 sm:px-6 border-b border-bone/10 bg-surface/40">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-6 border-b border-bone/12">
+          <div>
+            <p class="text-accent text-xs tracking-[0.26em] uppercase font-semibold mb-2.5" data-i18n="cap_eyebrow">
+              04 · Technical Stack
+            </p>
+            <h2 class="font-display text-4xl sm:text-5xl font-normal text-bone leading-[1.06]"
+              data-i18n="cap_heading">
+              Skills by Domain
+            </h2>
+          </div>
+          <button type="button" id="skills-toggle-all" onclick="toggleAllAccordions('skills')"
+            class="self-start sm:self-auto px-4 py-2 rounded-sm border border-bone/15 text-[11px] font-medium tracking-[0.16em] uppercase text-stone hover:text-bone hover:border-accent/50 transition-colors"
+            data-i18n="btn_expand_all">
+            Expand All
+          </button>
+        </div>
+
+        <div class="space-y-3" data-accordion-group="skills">
+
+          <!-- Skill Domain 1 (Open by default) -->
+          <div class="accordion-item is-open reveal bg-surface border border-bone/10 rounded-sm overflow-hidden transition-colors hover:border-bone/25">
+            <button type="button" onclick="toggleAccordion(this)" aria-expanded="true" aria-controls="skill-panel-1"
+              class="w-full text-left px-5 sm:px-7 py-5 flex items-center justify-between gap-4 cursor-pointer">
+              <div class="flex items-center gap-4 min-w-0">
+                <span class="font-display text-2xl text-accent shrink-0">01</span>
+                <div class="min-w-0">
+                  <h3 class="font-display text-2xl sm:text-3xl font-normal text-bone leading-tight" data-i18n="cap1_title">
+                    IT Support &amp; Infrastructure
+                  </h3>
+                  <p class="text-xs text-stone mt-0.5 truncate">Active Directory · Microsoft 365 · Synology NAS · OS Cloning</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="hidden sm:inline text-[11px] tracking-[0.14em] uppercase text-stone">7 Skills</span>
+                <span
+                  class="accordion-icon w-8 h-8 rounded-sm border border-bone/15 flex items-center justify-center text-stone transition-all duration-300">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+
+            <div id="skill-panel-1" class="accordion-content">
+              <div class="overflow-hidden">
+                <div class="px-5 sm:px-7 pb-6 pt-5 border-t border-bone/10 bg-obsidian/35 flex flex-wrap gap-2.5">
+                  <span class="skill-pill">Active Directory (OU / GPO)</span>
+                  <span class="skill-pill">Microsoft 365</span>
+                  <span class="skill-pill">Windows 10/11 &amp; Linux</span>
+                  <span class="skill-pill">Synology NAS Permissions</span>
+                  <span class="skill-pill">OS &amp; Network Cloning</span>
+                  <span class="skill-pill">TCP/IP · DNS · DHCP · VPN</span>
+                  <span class="skill-pill">AnyDesk &amp; TeamViewer</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill Domain 2 -->
+          <div class="accordion-item reveal bg-surface border border-bone/10 rounded-sm overflow-hidden transition-colors hover:border-bone/25">
+            <button type="button" onclick="toggleAccordion(this)" aria-expanded="false" aria-controls="skill-panel-2"
+              class="w-full text-left px-5 sm:px-7 py-5 flex items-center justify-between gap-4 cursor-pointer">
+              <div class="flex items-center gap-4 min-w-0">
+                <span class="font-display text-2xl text-accent shrink-0">02</span>
+                <div class="min-w-0">
+                  <h3 class="font-display text-2xl sm:text-3xl font-normal text-bone leading-tight" data-i18n="cap2_title">
+                    Enterprise Systems &amp; Ops
+                  </h3>
+                  <p class="text-xs text-stone mt-0.5 truncate">SQL · SAP (GUI &amp; PR) · Inistate ERP · ITAM</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="hidden sm:inline text-[11px] tracking-[0.14em] uppercase text-stone">7 Skills</span>
+                <span
+                  class="accordion-icon w-8 h-8 rounded-sm border border-bone/15 flex items-center justify-center text-stone transition-all duration-300">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+
+            <div id="skill-panel-2" class="accordion-content">
+              <div class="overflow-hidden">
+                <div class="px-5 sm:px-7 pb-6 pt-5 border-t border-bone/10 bg-obsidian/35 flex flex-wrap gap-2.5">
+                  <span class="skill-pill">SQL &amp; Relational Databases</span>
+                  <span class="skill-pill">SAP (GUI &amp; PR)</span>
+                  <span class="skill-pill">Inistate ERP &amp; Workflows</span>
+                  <span class="skill-pill">IT Asset Management (ITAM)</span>
+                  <span class="skill-pill">Vendor &amp; Warranty RMA</span>
+                  <span class="skill-pill">PowerShell / CMD</span>
+                  <span class="skill-pill">Secure Data Wiping</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill Domain 3 -->
+          <div class="accordion-item reveal bg-surface border border-bone/10 rounded-sm overflow-hidden transition-colors hover:border-bone/25">
+            <button type="button" onclick="toggleAccordion(this)" aria-expanded="false" aria-controls="skill-panel-3"
+              class="w-full text-left px-5 sm:px-7 py-5 flex items-center justify-between gap-4 cursor-pointer">
+              <div class="flex items-center gap-4 min-w-0">
+                <span class="font-display text-2xl text-accent shrink-0">03</span>
+                <div class="min-w-0">
+                  <h3 class="font-display text-2xl sm:text-3xl font-normal text-bone leading-tight" data-i18n="cap3_title">
+                    Web Development &amp; Scripting
+                  </h3>
+                  <p class="text-xs text-stone mt-0.5 truncate">React · Vite · Tailwind CSS · Firebase · Python</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="hidden sm:inline text-[11px] tracking-[0.14em] uppercase text-stone">8 Skills</span>
+                <span
+                  class="accordion-icon w-8 h-8 rounded-sm border border-bone/15 flex items-center justify-center text-stone transition-all duration-300">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+
+            <div id="skill-panel-3" class="accordion-content">
+              <div class="overflow-hidden">
+                <div class="px-5 sm:px-7 pb-6 pt-5 border-t border-bone/10 bg-obsidian/35 flex flex-wrap gap-2.5">
+                  <span class="skill-pill">JavaScript (ES6+)</span>
+                  <span class="skill-pill">React &amp; Vite</span>
+                  <span class="skill-pill">HTML5 / CSS3</span>
+                  <span class="skill-pill">Tailwind CSS</span>
+                  <span class="skill-pill">Firebase</span>
+                  <span class="skill-pill">Python</span>
+                  <span class="skill-pill">Gemini &amp; Ollama APIs</span>
+                  <span class="skill-pill">Git &amp; GitHub</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="border-t border-slate-800/80 bg-slate-950 py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center space-x-3">
-        <span class="font-heading font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 text-xl">CSY</span>
-        <span class="text-xs text-slate-400 font-mono">© 2026 Chew Shan Yong • All Rights Reserved</span>
+  <!-- ==================== ARCHITECTURAL FOOTER & CONTACT ==================== -->
+  <footer id="contact" class="bg-obsidian text-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 mb-14">
+
+        <!-- Column 1: Identity -->
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3 mb-4">
+            <span
+              class="w-9 h-9 rounded-sm border border-accent/40 bg-surface flex items-center justify-center text-xs font-semibold tracking-[0.12em] text-accent">
+              CSY
+            </span>
+            <h2 class="font-display text-3xl font-normal tracking-[0.14em] text-bone">CHEW SHAN YONG</h2>
+          </div>
+          <p class="text-stone text-sm leading-relaxed mb-6 max-w-sm" data-i18n="footer_tagline">
+            Open to IT Support, Enterprise Systems, MIS, and Web Developer roles across Malaysia.
+          </p>
+          <div class="flex gap-3">
+            <a href="https://www.linkedin.com/in/peter78/" target="_blank" rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              class="w-10 h-10 flex items-center justify-center rounded-sm border border-bone/15 text-stone hover:text-accent hover:border-accent transition-colors">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+            <a href="https://github.com/shanyong777" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+              class="w-10 h-10 flex items-center justify-center rounded-sm border border-bone/15 text-stone hover:text-accent hover:border-accent transition-colors">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+              </svg>
+            </a>
+            <a href="mailto:shanyong10@gmail.com" aria-label="Email"
+              class="w-10 h-10 flex items-center justify-center rounded-sm border border-bone/15 text-stone hover:text-accent hover:border-accent transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Direct Details -->
+        <div class="md:col-span-4">
+          <h3 class="text-accent font-body font-medium text-xs uppercase tracking-[0.24em] mb-5"
+            data-i18n="footer_details">
+            Direct Details
+          </h3>
+          <div class="space-y-3.5 text-sm text-stone">
+            <p>Ipoh, Perak · Own Transport · KL / Hybrid / Remote</p>
+
+            <div class="flex items-center justify-between gap-3">
+              <a href="mailto:shanyong10@gmail.com" class="hover:text-bone transition-colors truncate">
+                shanyong10@gmail.com
+              </a>
+              <button type="button" onclick="copyText('shanyong10@gmail.com')"
+                class="text-[11px] uppercase tracking-[0.14em] text-accent hover:text-accentHover shrink-0">
+                Copy
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <a href="tel:+601110904013" class="hover:text-bone transition-colors">+60 11-10904013</a>
+              <button type="button" onclick="copyText('+60 11-10904013')"
+                class="text-[11px] uppercase tracking-[0.14em] text-accent hover:text-accentHover shrink-0">
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 3: Direct Actions -->
+        <div class="md:col-span-3">
+          <h3 class="text-accent font-body font-medium text-xs uppercase tracking-[0.24em] mb-5"
+            data-i18n="footer_reach">
+            Get In Touch
+          </h3>
+          <div class="space-y-3">
+            <a href="https://wa.me/601110904013?text=Hi%20Chew%20Shan%20Yong,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect."
+              target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2.5 bg-accent text-obsidian px-6 py-3.5 rounded-sm font-semibold text-xs tracking-[0.15em] uppercase hover:bg-accentHover transition-colors">
+              <span>WhatsApp</span>
+            </a>
+            <button type="button" onclick="openResumeModal()"
+              class="w-full flex items-center justify-center gap-2.5 border border-bone/20 text-bone px-6 py-3.5 rounded-sm text-xs font-medium tracking-[0.15em] uppercase hover:border-accent hover:text-accent transition-colors">
+              <span data-i18n="cta_resume">Resume CV</span>
+            </button>
+          </div>
+        </div>
+
       </div>
 
-      <div class="flex items-center space-x-6 text-xs text-slate-400">
-        <a href="#hero" class="hover:text-cyan-400 transition-colors">Back to Top ↑</a>
-        <button onclick="openResumeModal()" class="hover:text-cyan-400 transition-colors">Resume PDF</button>
-        <a href="https://wa.me/601110904013" target="_blank" class="hover:text-emerald-400 transition-colors">WhatsApp</a>
+      <div class="border-t border-bone/10 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone">
+        <p>&copy; 2026 Chew Shan Yong. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="https://www.linkedin.com/in/peter78/" target="_blank" rel="noopener noreferrer"
+            class="hover:text-bone transition-colors">LinkedIn</a>
+          <a href="https://github.com/shanyong777" target="_blank" rel="noopener noreferrer"
+            class="hover:text-bone transition-colors">GitHub</a>
+          <a href="assets/Chew_Shan_Yong_Resume.pdf" download="Chew_Shan_Yong_Resume_2027.pdf"
+            class="hover:text-bone transition-colors">Download PDF</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="glass-card bg-slate-900/95 border border-cyan-400/50 rounded-2xl p-4 flex items-center space-x-3 shadow-2xl">
-    <div class="w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-sm">
-      <i class="fa-solid fa-check"></i>
-    </div>
-    <span id="toast-msg" class="text-sm font-medium text-white">Copied to clipboard!</span>
-  </div>
-
-  <!-- ==================== LIGHTBOX MODAL ==================== -->
-  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeLightbox()">
-    <div class="max-w-4xl max-h-[90vh] bg-slate-950 rounded-3xl overflow-hidden border border-slate-700 shadow-2xl relative" onclick="event.stopPropagation()">
-      <button onclick="closeLightbox()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/80 border border-slate-700 text-white flex items-center justify-center hover:bg-rose-500 transition-colors z-10">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <img id="lightbox-img" src="" alt="Enlarged Project View" class="max-h-[75vh] w-auto mx-auto object-contain">
-      <div id="lightbox-caption" class="p-4 text-center font-mono text-xs text-cyan-300 bg-slate-900 border-t border-slate-800"></div>
-    </div>
-  </div>
-
-  <!-- ==================== RESUME CV PREVIEW MODAL ==================== -->
-  <div id="resume-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeResumeModal()">
-    <div class="w-full max-w-4xl h-[90vh] bg-slate-900 rounded-3xl overflow-hidden border border-cyan-500/30 shadow-2xl flex flex-col relative" onclick="event.stopPropagation()">
-      <div class="p-4 px-6 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
-        <div class="flex items-center space-x-3">
-          <i class="fa-solid fa-file-pdf text-rose-500 text-lg"></i>
-          <div>
-            <span class="font-heading font-bold text-white text-sm block">Chew Shan Yong — Executive Resume</span>
-            <span class="text-[10px] font-mono text-cyan-400">PDF Document Preview & Download</span>
-          </div>
+  <!-- ==================== RESUME PDF MODAL ==================== -->
+  <div id="resume-modal"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-obsidian/90 backdrop-blur-md p-4 sm:p-6"
+    role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div
+      class="w-full max-w-4xl h-[88dvh] bg-surface border border-bone/15 rounded-sm flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-bone/10 flex items-center justify-between gap-4">
+        <div>
+          <h3 id="resume-modal-title" class="font-display text-2xl text-bone leading-none">
+            Chew Shan Yong · Resume
+          </h3>
+          <p class="text-xs text-stone mt-1">Updated 1-Page A4 PDF</p>
         </div>
-        <div class="flex items-center space-x-3">
-          <a href="assets/Chew_Shan_Yong_Resume.pdf" download="Chew_Shan_Yong_Resume.pdf" onclick="sound.playSuccess()" class="px-3.5 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs hover:bg-cyan-400 transition-colors flex items-center space-x-1.5">
-            <i class="fa-solid fa-download"></i>
-            <span>Download PDF</span>
+        <div class="flex items-center gap-2.5">
+          <a href="assets/Chew_Shan_Yong_Resume.pdf" download="Chew_Shan_Yong_Resume_2027.pdf"
+            class="px-4 py-2 rounded-sm bg-accent text-obsidian text-[11px] font-semibold tracking-[0.14em] uppercase hover:bg-accentHover transition-colors whitespace-nowrap">
+            Download PDF
           </a>
-          <button onclick="closeResumeModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">
-            <i class="fa-solid fa-xmark"></i>
+          <button type="button" onclick="closeResumeModal()" aria-label="Close Resume Preview"
+            class="w-9 h-9 rounded-sm border border-bone/15 text-stone hover:text-bone hover:border-bone/40 flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
           </button>
         </div>
       </div>
-      <div class="flex-1 bg-slate-950 relative">
-        <iframe src="assets/Chew_Shan_Yong_Resume.pdf" class="w-full h-full border-none"></iframe>
+      <div class="flex-1 bg-obsidian">
+        <iframe src="assets/Chew_Shan_Yong_Resume.pdf#view=FitH" title="Chew Shan Yong Resume PDF"
+          class="w-full h-full border-0"></iframe>
       </div>
     </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"
+    class="fixed bottom-6 right-6 z-[110] pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-elevated border border-accent/40 text-bone text-xs tracking-wide px-4 py-3 rounded-sm shadow-xl">
   </div>
 
   <script src="app.js"></script>
 </body>
+
 </html>
